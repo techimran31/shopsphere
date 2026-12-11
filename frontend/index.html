@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopSphere — Discover More. Shop Smarter. Live Better.</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+  <link href="/css/styles.css" rel="stylesheet" />
+</head>
+<body>
+  <div id="ss-navbar-mount"></div>
+
+  <main class="container my-4 my-lg-5">
+    <!-- Hero Section -->
+    <section class="ss-hero mb-5">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <span class="badge bg-white bg-opacity-25 text-white px-3 py-2 rounded-pill mb-3">
+            <i class="fas fa-sparkles me-1"></i> New Season Collection 2026
+          </span>
+          <h1 class="display-5 mb-3">Discover Products You'll Love</h1>
+          <p class="lead text-white-50 mb-4">
+            Shop smarter. Live better. Explore curated electronics, fashion, home living, and lifestyle essentials with fast delivery and secure sandbox checkout.
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="/products.html" class="btn btn-light btn-lg fw-bold text-primary px-4 rounded-pill">
+              Shop Now <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+            <a href="#offers" class="btn btn-outline-light btn-lg px-4 rounded-pill">
+              View Offers
+            </a>
+          </div>
+        </div>
+        <div class="col-lg-5 text-center d-none d-lg-block">
+          <div class="p-4 rounded-4 bg-white bg-opacity-10 border border-white border-opacity-25">
+            <div class="row g-3 text-start">
+              <div class="col-6">
+                <div class="p-3 rounded-3 bg-white text-dark">
+                  <div class="text-primary fs-4 mb-1"><i class="fas fa-shipping-fast"></i></div>
+                  <div class="fw-bold small">Free Shipping</div>
+                  <div class="text-muted" style="font-size:0.75rem;">Orders above ₹999</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="p-3 rounded-3 bg-white text-dark">
+                  <div class="text-success fs-4 mb-1"><i class="fas fa-shield-alt"></i></div>
+                  <div class="fw-bold small">Secure Checkout</div>
+                  <div class="text-muted" style="font-size:0.75rem;">Razorpay / Stripe</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="p-3 rounded-3 bg-white text-dark">
+                  <div class="text-warning fs-4 mb-1"><i class="fas fa-tag"></i></div>
+                  <div class="fw-bold small">Use WELCOME10</div>
+                  <div class="text-muted" style="font-size:0.75rem;">10% off first order</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="p-3 rounded-3 bg-white text-dark">
+                  <div class="text-info fs-4 mb-1"><i class="fas fa-undo"></i></div>
+                  <div class="fw-bold small">Easy Tracking</div>
+                  <div class="text-muted" style="font-size:0.75rem;">Live order timeline</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="mb-5">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+          <h2 class="h4 fw-bold mb-1">Shop by Category</h2>
+          <p class="text-muted small mb-0">Browse our curated departments</p>
+        </div>
+        <a href="/products.html" class="text-primary fw-semibold small">All Products <i class="fas fa-chevron-right ms-1"></i></a>
+      </div>
+      <div id="categories-grid" class="row g-3"></div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="mb-5">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+          <h2 class="h4 fw-bold mb-1">Featured Products</h2>
+          <p class="text-muted small mb-0">Handpicked bestsellers for you</p>
+        </div>
+        <a href="/products.html?sort_by=rating" class="text-primary fw-semibold small">View All <i class="fas fa-chevron-right ms-1"></i></a>
+      </div>
+      <div id="featured-grid" class="row g-4"></div>
+    </section>
+
+    <!-- Trending Products -->
+    <section class="mb-5">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+          <h2 class="h4 fw-bold mb-1">Trending Now</h2>
+          <p class="text-muted small mb-0">Most popular among ShopSphere shoppers</p>
+        </div>
+        <a href="/products.html?sort_by=popularity" class="text-primary fw-semibold small">Explore Trending <i class="fas fa-chevron-right ms-1"></i></a>
+      </div>
+      <div id="trending-grid" class="row g-4"></div>
+    </section>
+
+    <!-- Special Offers & Coupons -->
+    <section id="offers" class="mb-5">
+      <div class="ss-card-static p-4 p-lg-5" style="background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 100%);">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-5">
+            <span class="badge bg-primary mb-2">Special Offers</span>
+            <h3 class="fw-bold mb-2">Exclusive Savings &amp; Promo Codes</h3>
+            <p class="text-muted mb-0">Apply these active coupon codes at checkout to unlock instant discounts on your order.</p>
+          </div>
+          <div class="col-lg-7">
+            <div id="coupons-list" class="row g-3"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter Subscription -->
+    <section class="ss-card-static p-4 p-lg-5 text-center">
+      <h3 class="fw-bold mb-2">Stay in the Loop</h3>
+      <p class="text-muted mb-4">Subscribe for early access to new arrivals, flash sales, and exclusive ShopSphere offers.</p>
+      <form id="newsletter-form" class="row justify-content-center g-2">
+        <div class="col-sm-7 col-md-5">
+          <input type="email" id="newsletter-email" class="form-control form-control-lg" placeholder="Enter your email address" required />
+        </div>
+        <div class="col-auto">
+          <button type="submit" class="btn btn-ss-primary btn-lg px-4">Subscribe</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <div id="ss-footer-mount"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>

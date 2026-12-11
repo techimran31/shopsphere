@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — ShopSphere</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+  <link href="/css/styles.css" rel="stylesheet" />
+</head>
+<body>
+  <div id="ss-navbar-mount"></div>
+
+  <main class="container-fluid px-4 my-4">
+    <div class="row g-4">
+      <!-- Sidebar -->
+      <aside class="col-lg-2">
+        <div class="ss-card-static p-3">
+          <div class="small text-uppercase fw-bold text-muted px-2 mb-2">Admin Console</div>
+          <ul class="nav flex-column admin-nav-pills" id="admin-tabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active w-100 text-start" data-bs-toggle="pill" data-bs-target="#tab-analytics"><i class="fas fa-chart-line me-2"></i>Analytics</button></li>
+            <li class="nav-item"><button class="nav-link w-100 text-start" data-bs-toggle="pill" data-bs-target="#tab-products" onclick="loadAdminProducts()"><i class="fas fa-box me-2"></i>Products</button></li>
+            <li class="nav-item"><button class="nav-link w-100 text-start" data-bs-toggle="pill" data-bs-target="#tab-categories" onclick="loadAdminCategories()"><i class="fas fa-tags me-2"></i>Categories</button></li>
+            <li class="nav-item"><button class="nav-link w-100 text-start" data-bs-toggle="pill" data-bs-target="#tab-orders" onclick="loadAdminOrders()"><i class="fas fa-shopping-bag me-2"></i>Orders</button></li>
+            <li class="nav-item"><button class="nav-link w-100 text-start" data-bs-toggle="pill" data-bs-target="#tab-inventory" onclick="loadAdminInventory()"><i class="fas fa-warehouse me-2"></i>Inventory</button></li>
+            <li class="nav-item"><button class="nav-link w-100 text-start" data-bs-toggle="pill" data-bs-target="#tab-customers" onclick="loadAdminCustomers()"><i class="fas fa-users me-2"></i>Customers</button></li>
+            <li class="nav-item"><button class="nav-link w-100 text-start" data-bs-toggle="pill" data-bs-target="#tab-coupons" onclick="loadAdminCoupons()"><i class="fas fa-ticket-alt me-2"></i>Coupons</button></li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Main Panel -->
+      <section class="col-lg-10">
+        <div class="tab-content">
+          <!-- 1. Analytics -->
+          <div class="tab-pane fade show active" id="tab-analytics">
+            <div id="kpi-cards" class="row g-3 mb-4"></div>
+            <div class="row g-4">
+              <div class="col-lg-6">
+                <div class="ss-card-static p-4">
+                  <h6 class="fw-bold mb-3">Monthly Revenue Trend (₹)</h6>
+                  <canvas id="chart-monthly-sales" height="220"></canvas>
+                </div>
+              </div>
+              <div class="col-lg-6">
+                <div class="ss-card-static p-4">
+                  <h6 class="fw-bold mb-3">Weekly Orders (Last 7 Days)</h6>
+                  <canvas id="chart-weekly-orders" height="220"></canvas>
+                </div>
+              </div>
+              <div class="col-lg-6">
+                <div class="ss-card-static p-4">
+                  <h6 class="fw-bold mb-3">Best-Selling Products (Units)</h6>
+                  <canvas id="chart-best-products" height="220"></canvas>
+                </div>
+              </div>
+              <div class="col-lg-6">
+                <div class="ss-card-static p-4">
+                  <h6 class="fw-bold mb-3">Category-Wise Sales (₹)</h6>
+                  <canvas id="chart-category-sales" height="220"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Products -->
+          <div class="tab-pane fade" id="tab-products">
+            <div class="ss-card-static p-4 mb-4">
+              <h5 class="fw-bold mb-3" id="prod-form-title">Add New Product</h5>
+              <form id="admin-product-form" class="row g-3">
+                <input type="hidden" id="ap-id" />
+                <div class="col-md-4">
+                  <label class="form-label small fw-semibold">Name</label>
+                  <input type="text" id="ap-name" class="form-control form-control-sm" required />
+                </div>
+                <div class="col-md-2">
+                  <label class="form-label small fw-semibold">SKU</label>
+                  <input type="text" id="ap-sku" class="form-control form-control-sm" required />
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label small fw-semibold">Brand</label>
+                  <input type="text" id="ap-brand" class="form-control form-control-sm" required />
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label small fw-semibold">Category</label>
+                  <select id="ap-category" class="form-select form-select-sm" required></select>
+                </div>
+                <div class="col-md-2">
+                  <label class="form-label small fw-semibold">Price (₹)</label>
+                  <input type="number" step="0.01" id="ap-price" class="form-control form-control-sm" required />
+                </div>
+                <div class="col-md-2">
+                  <label class="form-label small fw-semibold">Discount %</label>
+                  <input type="number" step="0.01" id="ap-discount" class="form-control form-control-sm" value="0" />
+                </div>
+                <div class="col-md-2">
+                  <label class="form-label small fw-semibold">Stock Qty</label>
+                  <input type="number" id="ap-stock" class="form-control form-control-sm" value="10" required />
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label small fw-semibold">Image URL</label>
+                  <input type="text" id="ap-image" class="form-control form-control-sm" placeholder="/assets/images/..." />
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label small fw-semibold">Or Upload Image</label>
+                  <input type="file" id="ap-file" class="form-control form-control-sm" accept="image/*" />
+                </div>
+                <div class="col-md-8">
+                  <label class="form-label small fw-semibold">Description</label>
+                  <input type="text" id="ap-desc" class="form-control form-control-sm" required minlength="10" />
+                </div>
+                <div class="col-md-4 d-flex align-items-end gap-3">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="ap-featured" />
+                    <label class="form-check-label small" for="ap-featured">Featured</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="ap-trending" />
+                    <label class="form-check-label small" for="ap-trending">Trending</label>
+                  </div>
+                  <button type="submit" class="btn btn-ss-primary btn-sm ms-auto">Save Product</button>
+                  <button type="button" class="btn btn-light border btn-sm" onclick="resetProductForm()">Clear</button>
+                </div>
+              </form>
+            </div>
+            <div class="ss-card-static p-4">
+              <div class="table-responsive">
+                <table class="table table-hover align-middle small">
+                  <thead><tr><th>ID</th><th>Product</th><th>SKU</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr></thead>
+                  <tbody id="admin-products-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Categories -->
+          <div class="tab-pane fade" id="tab-categories">
+            <div class="ss-card-static p-4 mb-4">
+              <h5 class="fw-bold mb-3">Create Category</h5>
+              <form id="admin-category-form" class="row g-2">
+                <div class="col-md-4"><input type="text" id="ac-name" class="form-control form-control-sm" placeholder="Category Name" required /></div>
+                <div class="col-md-6"><input type="text" id="ac-desc" class="form-control form-control-sm" placeholder="Description" /></div>
+                <div class="col-md-2"><button type="submit" class="btn btn-ss-primary btn-sm w-100">Add</button></div>
+              </form>
+            </div>
+            <div class="ss-card-static p-4">
+              <table class="table table-hover small align-middle">
+                <thead><tr><th>ID</th><th>Name</th><th>Slug</th><th>Products</th><th>Actions</th></tr></thead>
+                <tbody id="admin-categories-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 4. Orders -->
+          <div class="tab-pane fade" id="tab-orders">
+            <div class="ss-card-static p-4">
+              <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+                <h5 class="fw-bold mb-0">Order Management</h5>
+                <div class="d-flex gap-2">
+                  <select id="admin-order-filter" class="form-select form-select-sm" onchange="loadAdminOrders()">
+                    <option value="">All Statuses</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Confirmed">Confirmed</option>
+                    <option value="Processing">Processing</option>
+                    <option value="Shipped">Shipped</option>
+                    <option value="Out for Delivery">Out for Delivery</option>
+                    <option value="Delivered">Delivered</option>
+                    <option value="Cancelled">Cancelled</option>
+                  </select>
+                  <button class="btn btn-ss-outline btn-sm" onclick="exportOrdersCsv()"><i class="fas fa-download me-1"></i>Export CSV</button>
+                </div>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-hover small align-middle">
+                  <thead><tr><th>Order #</th><th>Customer</th><th>Total</th><th>Payment</th><th>Status</th><th>Update Status</th></tr></thead>
+                  <tbody id="admin-orders-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Inventory -->
+          <div class="tab-pane fade" id="tab-inventory">
+            <div class="ss-card-static p-4">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold mb-0">Inventory &amp; Stock Alerts</h5>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="low-stock-toggle" onchange="loadAdminInventory()" />
+                  <label class="form-check-label small" for="low-stock-toggle">Low-stock only</label>
+                </div>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-hover small align-middle">
+                  <thead><tr><th>SKU</th><th>Product</th><th>Category</th><th>Stock</th><th>Alert</th><th>Update Stock</th></tr></thead>
+                  <tbody id="admin-inventory-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6. Customers -->
+          <div class="tab-pane fade" id="tab-customers">
+            <div class="ss-card-static p-4">
+              <h5 class="fw-bold mb-3">Registered Customers</h5>
+              <div class="table-responsive">
+                <table class="table table-hover small align-middle">
+                  <thead><tr><th>Name</th><th>Email</th><th>Orders</th><th>Total Spent</th><th>Status</th><th>Action</th></tr></thead>
+                  <tbody id="admin-customers-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- 7. Coupons -->
+          <div class="tab-pane fade" id="tab-coupons">
+            <div class="ss-card-static p-4 mb-4">
+              <h5 class="fw-bold mb-3">Create Discount Coupon</h5>
+              <form id="admin-coupon-form" class="row g-2">
+                <div class="col-md-2"><input type="text" id="cpn-code" class="form-control form-control-sm" placeholder="CODE20" required /></div>
+                <div class="col-md-2">
+                  <select id="cpn-type" class="form-select form-select-sm">
+                    <option value="percentage">Percentage (%)</option>
+                    <option value="fixed">Fixed (₹)</option>
+                  </select>
+                </div>
+                <div class="col-md-2"><input type="number" step="0.01" id="cpn-val" class="form-control form-control-sm" placeholder="Value" required /></div>
+                <div class="col-md-2"><input type="number" step="0.01" id="cpn-min" class="form-control form-control-sm" placeholder="Min Order ₹" value="0" /></div>
+                <div class="col-md-3"><input type="text" id="cpn-desc" class="form-control form-control-sm" placeholder="Description" /></div>
+                <div class="col-md-1"><button type="submit" class="btn btn-ss-primary btn-sm w-100">Add</button></div>
+              </form>
+            </div>
+            <div class="ss-card-static p-4">
+              <table class="table table-hover small align-middle">
+                <thead><tr><th>Code</th><th>Type</th><th>Value</th><th>Min Order</th><th>Used</th><th>Action</th></tr></thead>
+                <tbody id="admin-coupons-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
