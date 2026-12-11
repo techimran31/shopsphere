@@ -1,3 +1,4 @@
+
 # ShopSphere — Full-Stack E-Commerce Web Application
 
 **Tagline:** *Discover More. Shop Smarter. Live Better.*
@@ -85,3 +86,7 @@ Tests run against an isolated in-memory async SQLite database (`aiosqlite`) and 
 docker-compose up --build
 ```
 This starts **MySQL 8.0** (initialized with `database/schema.sql` and `database/seed.sql`) and the **ShopSphere FastAPI + Frontend** service on port `8000`.
+=======
+ADVANCED PYTHON PROJECT
+
+"# shopsphere" 
