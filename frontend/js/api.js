@@ -209,12 +209,14 @@ const ShopSphere = {
     if (!header) return;
     const user = this.getUser();
     const isAdmin = user && user.role === 'admin';
+    const isSeller = user && user.role === 'seller';
     const accountMenu = user
       ? `<li><a class="dropdown-item" href="/profile.html"><i class="fas fa-id-card me-2"></i>My Profile</a></li>
          <li><a class="dropdown-item" href="/orders.html"><i class="fas fa-box me-2"></i>My Orders</a></li>
          <li><a class="dropdown-item" href="/tracking.html"><i class="fas fa-truck me-2"></i>Track Order</a></li>
          <li><a class="dropdown-item" href="/wishlist.html"><i class="fas fa-heart me-2"></i>Wishlist</a></li>
          <li><a class="dropdown-item" href="/help.html"><i class="fas fa-circle-question me-2"></i>Help</a></li>
+         ${isSeller || isAdmin ? `<li><a class="dropdown-item text-primary fw-semibold" href="/seller/index.html"><i class="fas fa-store me-2"></i>Seller Portal</a></li>` : ''}
          ${isAdmin ? `<li><a class="dropdown-item text-primary fw-semibold" href="/admin/index.html"><i class="fas fa-chart-line me-2"></i>Admin Dashboard</a></li>` : ''}
          <li><hr class="dropdown-divider"></li>
          <li><button class="dropdown-item text-danger" onclick="ShopSphere.logout()"><i class="fas fa-sign-out-alt me-2"></i>Sign Out</button></li>`
@@ -257,6 +259,7 @@ const ShopSphere = {
             <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-1">
               <li class="nav-item"><a class="nav-link ss-nav-link ${activePage === 'categories' ? 'active' : ''}" href="/index.html#categories">Categories</a></li>
               <li class="nav-item"><a class="nav-link ss-nav-link ${activePage === 'deals' ? 'active' : ''}" href="/index.html#offers">Deals</a></li>
+              ${isSeller || isAdmin ? `<li class="nav-item"><a class="nav-link ss-nav-link text-primary fw-bold" href="/seller/index.html"><i class="fas fa-store me-1"></i>Seller Portal</a></li>` : `<li class="nav-item"><a class="nav-link ss-nav-link" href="/register.html?role=seller">Sell on ShopSphere</a></li>`}
               ${isAdmin ? `<li class="nav-item"><a class="nav-link ss-nav-link text-primary fw-bold" href="/admin/index.html"><i class="fas fa-shield-alt me-1"></i>Admin</a></li>` : ''}
             </ul>
             <div class="d-flex align-items-center gap-3">

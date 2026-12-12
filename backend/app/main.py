@@ -21,6 +21,7 @@ from app.routers import (
     payments,
     products,
     reviews,
+    seller,
     wishlist,
 )
 from app.utils.seed import seed_database
@@ -84,6 +85,7 @@ app.include_router(orders.router)
 app.include_router(payments.router)
 app.include_router(coupons.router)
 app.include_router(admin.router)
+app.include_router(seller.router)
 
 
 @app.get("/api/health", tags=["Health"])

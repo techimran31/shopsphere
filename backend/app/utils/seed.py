@@ -20,6 +20,7 @@ async def seed_database(db: AsyncSession) -> None:
     # 1. Roles
     roles_data = [
         ("admin", "Platform administrator with full management access"),
+        ("seller", "Registered seller who can list and manage products"),
         ("customer", "Registered shopper account"),
     ]
     role_map = {}
@@ -75,6 +76,20 @@ async def seed_database(db: AsyncSession) -> None:
                 is_default=True,
             )
         )
+
+    seller_res = await db.execute(select(User).where(User.email == "seller@shopsphere.com"))
+    seller_user = seller_res.scalar_one_or_none()
+    if not seller_user:
+        seller_user = User(
+            role_id=role_map["seller"].id,
+            full_name="ShopSphere Seller",
+            email="seller@shopsphere.com",
+            phone="+91-9811122233",
+            password_hash=hash_password("Seller@123"),
+            is_active=True,
+        )
+        db.add(seller_user)
+        await db.flush()
 
     # 3. Categories
     cat_count = (await db.execute(select(func.count(Category.id)))).scalar_one()

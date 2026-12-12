@@ -9,7 +9,20 @@
   <link href="/css/styles.css" rel="stylesheet" />
 </head>
 <body>
-  <div id="ss-navbar-mount"></div>
+  <header class="ss-navbar sticky-top border-bottom">
+    <div class="container-fluid px-4 py-2 d-flex justify-content-between align-items-center">
+      <div class="d-flex align-items-center gap-2">
+        <span class="ss-logo-mark" aria-hidden="true"><i class="fas fa-shield-alt"></i></span>
+        <span class="ss-logo-word fw-bold fs-5">Shop<span>Sphere</span> <small class="text-muted fw-normal fs-6">Admin</small></span>
+      </div>
+      <div class="d-flex align-items-center gap-3">
+        <span id="admin-user-name" class="small fw-semibold text-muted"></span>
+        <button type="button" class="btn btn-outline-danger btn-sm rounded-pill px-3" onclick="ShopSphere.logout()">
+          <i class="fas fa-sign-out-alt me-1"></i>Sign Out
+        </button>
+      </div>
+    </div>
+  </header>
 
   <main class="container-fluid px-4 my-4">
     <div class="row g-4">

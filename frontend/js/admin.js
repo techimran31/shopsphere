@@ -4,13 +4,14 @@
 const charts = {};
 
 document.addEventListener('DOMContentLoaded', async () => {
-  ShopSphere.renderNavbar();
   const user = ShopSphere.getUser();
   if (!ShopSphere.getToken() || !user || user.role !== 'admin') {
     ShopSphere.toast('Administrator access required.', 'error');
     setTimeout(() => (window.location.href = '/login.html'), 700);
     return;
   }
+  const nameEl = document.getElementById('admin-user-name');
+  if (nameEl) nameEl.textContent = user.full_name;
 
   await loadDashboardAnalytics();
   await populateCategoryDropdown();

@@ -43,11 +43,21 @@ class ProductRepository(BaseRepository[Product]):
     async def get_by_id_full(self, product_id: int) -> Optional[Product]:
         stmt = (
             select(Product)
-            .options(selectinload(Product.category), selectinload(Product.inventory))
+            .options(selectinload(Product.category), selectinload(Product.inventory), selectinload(Product.seller))
             .where(Product.id == product_id)
         )
         result = await self.db.execute(stmt)
         return result.scalar_one_or_none()
+
+    async def list_by_seller(self, seller_id: int) -> List[Product]:
+        stmt = (
+            select(Product)
+            .options(selectinload(Product.category), selectinload(Product.inventory), selectinload(Product.seller))
+            .where(Product.seller_id == seller_id)
+            .order_by(Product.created_at.desc())
+        )
+        result = await self.db.execute(stmt)
+        return list(result.scalars().all())
 
     async def get_by_sku(self, sku: str) -> Optional[Product]:
         result = await self.db.execute(select(Product).where(Product.sku == sku.strip()))

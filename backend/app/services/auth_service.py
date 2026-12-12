@@ -53,11 +53,15 @@ class AuthService:
         if existing:
             raise ConflictException("An account with this email already exists.")
 
-        customer_role = await self.user_repo.get_or_create_role(
-            "customer", "Registered shopper account"
+        role_name = data.role if data.role in ("customer", "seller") else "customer"
+        role_desc = (
+            "Registered seller who can list and manage products"
+            if role_name == "seller"
+            else "Registered shopper account"
         )
+        assigned_role = await self.user_repo.get_or_create_role(role_name, role_desc)
         user = User(
-            role_id=customer_role.id,
+            role_id=assigned_role.id,
             full_name=data.full_name.strip(),
             email=data.email.lower().strip(),
             phone=data.phone.strip() if data.phone else None,
@@ -68,7 +72,7 @@ class AuthService:
         await self.db.commit()
 
         user_loaded = await self.user_repo.get_by_id_with_role(user.id)
-        token = create_access_token({"sub": str(user.id), "role": "customer"})
+        token = create_access_token({"sub": str(user.id), "role": role_name})
         return AuthResponse(access_token=token, user=to_user_response(user_loaded))
 
     @monitor_execution_time("auth.login")

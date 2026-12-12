@@ -46,6 +46,8 @@ def to_product_response(product: Product) -> ProductResponse:
         category_id=product.category_id,
         category_name=product.category.name if product.category else None,
         category_slug=product.category.slug if product.category else None,
+        seller_id=product.seller_id,
+        seller_name=product.seller.full_name if product.seller else None,
         name=product.name,
         slug=product.slug,
         sku=product.sku,
@@ -193,7 +195,7 @@ class ProductService:
             raise NotFoundException("Product", product_id)
         return to_product_response(product)
 
-    async def create_product(self, data: ProductCreate) -> ProductResponse:
+    async def create_product(self, data: ProductCreate, seller_id: Optional[int] = None) -> ProductResponse:
         category = await self.category_repo.get_by_id(data.category_id)
         if not category:
             raise NotFoundException("Category", data.category_id)
@@ -207,6 +209,7 @@ class ProductService:
 
         product = Product(
             category_id=data.category_id,
+            seller_id=seller_id,
             name=data.name.strip(),
             slug=slug,
             sku=data.sku.strip().upper(),

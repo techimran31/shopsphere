@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seller Portal — ShopSphere</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+  <link href="/css/styles.css" rel="stylesheet" />
+</head>
+<body>
+  <header class="ss-navbar sticky-top border-bottom">
+    <div class="container-fluid px-4 py-2 d-flex justify-content-between align-items-center">
+      <div class="d-flex align-items-center gap-3">
+        <a class="navbar-brand ss-brand mb-0" href="/index.html">
+          <span class="ss-logo-mark" aria-hidden="true"><i class="fas fa-store"></i></span>
+          <span class="ss-logo-word">Shop<span>Sphere</span> <small class="text-muted fw-normal fs-6">Seller</small></span>
+        </a>
+      </div>
+      <div class="d-flex align-items-center gap-3">
+        <a href="/index.html" class="btn btn-light border btn-sm rounded-pill px-3">
+          <i class="fas fa-bag-shopping me-1"></i>Storefront
+        </a>
+        <span id="seller-user-name" class="small fw-semibold text-muted"></span>
+        <button type="button" class="btn btn-outline-danger btn-sm rounded-pill px-3" onclick="ShopSphere.logout()">
+          <i class="fas fa-sign-out-alt me-1"></i>Sign Out
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container-fluid px-4 my-4">
+    <div class="row g-4">
+      <!-- Sidebar -->
+      <aside class="col-lg-2">
+        <div class="ss-card-static p-3">
+          <div class="small text-uppercase fw-bold text-muted px-2 mb-2">Seller Console</div>
+          <ul class="nav flex-column admin-nav-pills" id="seller-tabs" role="tablist">
+            <li class="nav-item">
+              <button class="nav-link active w-100 text-start" data-bs-toggle="pill" data-bs-target="#tab-overview" onclick="loadSellerDashboard()">
+                <i class="fas fa-chart-pie me-2"></i>Overview
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link w-100 text-start" data-bs-toggle="pill" data-bs-target="#tab-products" onclick="loadSellerProducts()">
+                <i class="fas fa-box-open me-2"></i>My Products
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link w-100 text-start" data-bs-toggle="pill" data-bs-target="#tab-orders" onclick="loadSellerOrders()">
+                <i class="fas fa-receipt me-2"></i>Sales &amp; Orders
+              </button>
+            </li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Main Panel -->
+      <section class="col-lg-10">
+        <div class="tab-content">
+          <!-- 1. Overview -->
+          <div class="tab-pane fade show active" id="tab-overview">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h4 class="fw-bold mb-0">Seller Dashboard</h4>
+              <button class="btn btn-ss-primary btn-sm" onclick="switchToAddProduct()">
+                <i class="fas fa-plus me-1"></i>Add New Product
+              </button>
+            </div>
+            <div id="seller-kpi-cards" class="row g-3 mb-4"></div>
+            <div class="ss-card-static p-4">
+              <h6 class="fw-bold mb-3">Recent Product Sales</h6>
+              <div class="table-responsive">
+                <table class="table table-hover small align-middle mb-0">
+                  <thead><tr><th>Order #</th><th>Product</th><th>Qty</th><th>Total</th><th>Status</th><th>Date</th></tr></thead>
+                  <tbody id="seller-recent-orders-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. My Products -->
+          <div class="tab-pane fade" id="tab-products">
+            <div class="ss-card-static p-4 mb-4">
+              <h5 class="fw-bold mb-3" id="seller-prod-form-title">Add New Product</h5>
+              <form id="seller-product-form" class="row g-3">
+                <input type="hidden" id="sp-id" />
+                <div class="col-md-4">
+                  <label class="form-label small fw-semibold">Product Name</label>
+                  <input type="text" id="sp-name" class="form-control form-control-sm" placeholder="e.g. Wireless Earbuds Pro" required />
+                </div>
+                <div class="col-md-2">
+                  <label class="form-label small fw-semibold">SKU</label>
+                  <input type="text" id="sp-sku" class="form-control form-control-sm" placeholder="SL-001" required />
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label small fw-semibold">Brand</label>
+                  <input type="text" id="sp-brand" class="form-control form-control-sm" placeholder="Brand Name" required />
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label small fw-semibold">Category</label>
+                  <select id="sp-category" class="form-select form-select-sm" required></select>
+                </div>
+                <div class="col-md-2">
+                  <label class="form-label small fw-semibold">Price (₹)</label>
+                  <input type="number" step="0.01" min="1" id="sp-price" class="form-control form-control-sm" required />
+                </div>
+                <div class="col-md-2">
+                  <label class="form-label small fw-semibold">Discount %</label>
+                  <input type="number" step="0.01" min="0" max="95" id="sp-discount" class="form-control form-control-sm" value="0" />
+                </div>
+                <div class="col-md-2">
+                  <label class="form-label small fw-semibold">Stock Qty</label>
+                  <input type="number" min="0" id="sp-stock" class="form-control form-control-sm" value="10" required />
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label small fw-semibold">Image URL</label>
+                  <input type="text" id="sp-image" class="form-control form-control-sm" placeholder="/assets/images/..." />
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label small fw-semibold">Or Upload Image</label>
+                  <input type="file" id="sp-file" class="form-control form-control-sm" accept="image/*" />
+                </div>
+                <div class="col-md-8">
+                  <label class="form-label small fw-semibold">Description</label>
+                  <input type="text" id="sp-desc" class="form-control form-control-sm" placeholder="Describe your product (at least 10 characters)" required minlength="10" />
+                </div>
+                <div class="col-md-4 d-flex align-items-end gap-3">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="sp-active" checked />
+                    <label class="form-check-label small" for="sp-active">Active for Sale</label>
+                  </div>
+                  <button type="submit" class="btn btn-ss-primary btn-sm ms-auto">Save Product</button>
+                  <button type="button" class="btn btn-light border btn-sm" onclick="resetSellerProductForm()">Clear</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="ss-card-static p-4">
+              <h5 class="fw-bold mb-3">My Listed Products</h5>
+              <div class="table-responsive">
+                <table class="table table-hover align-middle small mb-0">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Product</th>
+                      <th>SKU</th>
+                      <th>Category</th>
+                      <th>Price</th>
+                      <th>Stock</th>
+                      <th>Sold</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="seller-products-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Sales & Orders -->
+          <div class="tab-pane fade" id="tab-orders">
+            <div class="ss-card-static p-4">
+              <h5 class="fw-bold mb-3">Orders for My Products</h5>
+              <div class="table-responsive">
+                <table class="table table-hover small align-middle mb-0">
+                  <thead>
+                    <tr>
+                      <th>Order #</th>
+                      <th>Customer</th>
+                      <th>Product</th>
+                      <th>Qty</th>
+                      <th>Unit Price</th>
+                      <th>Total</th>
+                      <th>Status</th>
+                      <th>Date</th>
+                    </tr>
+                  </thead>
+                  <tbody id="seller-orders-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/seller.js"></script>
+</body>
+</html>

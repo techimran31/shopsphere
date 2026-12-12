@@ -46,6 +46,9 @@ class Product(Base):
     category_id: Mapped[int] = mapped_column(
         Integer, ForeignKey("categories.id", ondelete="RESTRICT"), nullable=False, index=True
     )
+    seller_id: Mapped[Optional[int]] = mapped_column(
+        Integer, ForeignKey("users.id", ondelete="SET NULL"), nullable=True, index=True
+    )
     name: Mapped[str] = mapped_column(String(200), nullable=False, index=True)
     slug: Mapped[str] = mapped_column(String(220), unique=True, nullable=False, index=True)
     sku: Mapped[str] = mapped_column(String(64), unique=True, nullable=False, index=True)
@@ -66,6 +69,7 @@ class Product(Base):
     )
 
     category: Mapped["Category"] = relationship("Category", back_populates="products", lazy="selectin")
+    seller: Mapped[Optional["User"]] = relationship("User", foreign_keys=[seller_id], lazy="selectin")
     inventory: Mapped[Optional["Inventory"]] = relationship(
         "Inventory", back_populates="product", uselist=False, cascade="all, delete-orphan", lazy="selectin"
     )

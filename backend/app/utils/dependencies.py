@@ -58,3 +58,10 @@ async def require_admin(current_user: User = Depends(get_current_user)) -> User:
     if not current_user.role or current_user.role.name != "admin":
         raise ForbiddenException("Administrator privileges required.")
     return current_user
+
+
+async def require_seller(current_user: User = Depends(get_current_user)) -> User:
+    """Ensure the authenticated user has the 'seller' or 'admin' role."""
+    if not current_user.role or current_user.role.name not in ("seller", "admin"):
+        raise ForbiddenException("Seller account privileges required.")
+    return current_user
