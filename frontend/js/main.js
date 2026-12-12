@@ -2,7 +2,7 @@
  * Homepage logic: Categories, Featured, Trending, Coupons, Newsletter
  */
 document.addEventListener('DOMContentLoaded', async () => {
-  ShopSphere.renderNavbar('home');
+  ShopSphere.renderNavbar();
   ShopSphere.renderFooter();
 
   await Promise.all([

@@ -189,28 +189,74 @@ const ShopSphere = {
     `;
   },
 
+  POPULAR_LOCATIONS: [
+    'Bengaluru',
+    'Mumbai',
+    'Delhi',
+    'Hyderabad',
+    'Chennai',
+    'Pune',
+    'Kolkata',
+    'Ahmedabad',
+    'Jaipur',
+    'Kochi',
+    'Chandigarh',
+    'Lucknow',
+  ],
+
   renderNavbar(activePage = '') {
     const header = document.getElementById('ss-navbar-mount');
     if (!header) return;
     const user = this.getUser();
     const isAdmin = user && user.role === 'admin';
+    const accountMenu = user
+      ? `<li><a class="dropdown-item" href="/profile.html"><i class="fas fa-id-card me-2"></i>My Profile</a></li>
+         <li><a class="dropdown-item" href="/orders.html"><i class="fas fa-box me-2"></i>My Orders</a></li>
+         <li><a class="dropdown-item" href="/tracking.html"><i class="fas fa-truck me-2"></i>Track Order</a></li>
+         <li><a class="dropdown-item" href="/wishlist.html"><i class="fas fa-heart me-2"></i>Wishlist</a></li>
+         <li><a class="dropdown-item" href="/help.html"><i class="fas fa-circle-question me-2"></i>Help</a></li>
+         ${isAdmin ? `<li><a class="dropdown-item text-primary fw-semibold" href="/admin/index.html"><i class="fas fa-chart-line me-2"></i>Admin Dashboard</a></li>` : ''}
+         <li><hr class="dropdown-divider"></li>
+         <li><button class="dropdown-item text-danger" onclick="ShopSphere.logout()"><i class="fas fa-sign-out-alt me-2"></i>Sign Out</button></li>`
+      : `<li><a class="dropdown-item" href="/login.html"><i class="fas fa-right-to-bracket me-2"></i>Sign In</a></li>
+         <li><a class="dropdown-item" href="/register.html"><i class="fas fa-user-plus me-2"></i>Sign Up</a></li>
+         <li><hr class="dropdown-divider"></li>
+         <li><a class="dropdown-item" href="/wishlist.html"><i class="fas fa-heart me-2"></i>Wishlist</a></li>
+         <li><a class="dropdown-item" href="/help.html"><i class="fas fa-circle-question me-2"></i>Help</a></li>`;
 
     header.innerHTML = `
       <nav class="navbar navbar-expand-lg ss-navbar sticky-top">
         <div class="container">
-          <a class="navbar-brand ss-brand" href="/index.html">
-            <i class="fas fa-globe-americas me-1"></i>ShopSphere
-          </a>
+          <div class="d-flex align-items-center gap-2 me-lg-3">
+            <a class="navbar-brand ss-brand mb-0" href="/index.html">
+              <span class="ss-logo-mark" aria-hidden="true"><i class="fas fa-bag-shopping"></i></span>
+              <span class="ss-logo-word">Shop<span>Sphere</span></span>
+            </a>
+            <div class="dropdown ss-location" data-bs-auto-close="outside">
+              <button class="ss-location-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="Choose your location">
+                <i class="fas fa-location-dot"></i>
+                <span id="ss-location-label" class="ss-location-label">Select location</span>
+                <i class="fas fa-chevron-down ss-location-caret"></i>
+              </button>
+              <div class="dropdown-menu ss-location-menu">
+                <div class="px-3 pb-2">
+                  <input id="ss-location-search" type="search" class="form-control form-control-sm ss-location-search" placeholder="Search a city" autocomplete="off" />
+                </div>
+                <button type="button" class="dropdown-item ss-location-current" onclick="ShopSphere.useCurrentLocation()">
+                  <i class="fas fa-location-crosshairs me-2"></i>Use current location
+                </button>
+                <div class="dropdown-header">Popular locations</div>
+                <div id="ss-location-list"></div>
+              </div>
+            </div>
+          </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#ssMainNav">
             <span class="navbar-toggler-icon"></span>
           </button>
           <div class="collapse navbar-collapse" id="ssMainNav">
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3 gap-1">
-              <li class="nav-item"><a class="nav-link ss-nav-link ${activePage === 'home' ? 'active' : ''}" href="/index.html">Home</a></li>
-              <li class="nav-item"><a class="nav-link ss-nav-link ${activePage === 'shop' ? 'active' : ''}" href="/products.html">Shop</a></li>
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-1">
               <li class="nav-item"><a class="nav-link ss-nav-link ${activePage === 'categories' ? 'active' : ''}" href="/index.html#categories">Categories</a></li>
-              <li class="nav-item"><a class="nav-link ss-nav-link ${activePage === 'orders' ? 'active' : ''}" href="/orders.html">My Orders</a></li>
-              <li class="nav-item"><a class="nav-link ss-nav-link ${activePage === 'wishlist' ? 'active' : ''}" href="/wishlist.html">Wishlist</a></li>
+              <li class="nav-item"><a class="nav-link ss-nav-link ${activePage === 'deals' ? 'active' : ''}" href="/index.html#offers">Deals</a></li>
               ${isAdmin ? `<li class="nav-item"><a class="nav-link ss-nav-link text-primary fw-bold" href="/admin/index.html"><i class="fas fa-shield-alt me-1"></i>Admin</a></li>` : ''}
             </ul>
             <div class="d-flex align-items-center gap-3">
@@ -218,30 +264,127 @@ const ShopSphere = {
                 <i class="fas fa-shopping-cart"></i>
                 <span id="nav-cart-count" class="cart-badge">0</span>
               </a>
-              ${
-                user
-                  ? `<div class="dropdown">
-                       <button class="btn btn-light border dropdown-toggle rounded-pill px-3 btn-sm fw-semibold" data-bs-toggle="dropdown">
-                         <i class="fas fa-user-circle me-1 text-primary"></i>${this.escapeHtml(user.full_name.split(' ')[0])}
-                       </button>
-                       <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0">
-                         <li><a class="dropdown-item" href="/profile.html"><i class="fas fa-id-card me-2"></i>My Profile</a></li>
-                         <li><a class="dropdown-item" href="/orders.html"><i class="fas fa-box me-2"></i>My Orders</a></li>
-                         <li><a class="dropdown-item" href="/tracking.html"><i class="fas fa-truck me-2"></i>Track Order</a></li>
-                         ${isAdmin ? `<li><a class="dropdown-item text-primary fw-semibold" href="/admin/index.html"><i class="fas fa-chart-line me-2"></i>Admin Dashboard</a></li>` : ''}
-                         <li><hr class="dropdown-divider"></li>
-                         <li><button class="dropdown-item text-danger" onclick="ShopSphere.logout()"><i class="fas fa-sign-out-alt me-2"></i>Logout</button></li>
-                       </ul>
-                     </div>`
-                  : `<a href="/login.html" class="btn btn-ss-outline btn-sm px-3">Login</a>
-                     <a href="/register.html" class="btn btn-ss-primary btn-sm px-3">Register</a>`
-              }
+              <div class="dropdown">
+                <button class="btn btn-light border dropdown-toggle rounded-pill px-3 btn-sm fw-semibold" data-bs-toggle="dropdown">
+                  <i class="fas fa-user-circle me-1 text-primary"></i>${user ? this.escapeHtml(user.full_name.split(' ')[0]) : 'Account'}
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0">
+                  ${accountMenu}
+                </ul>
+              </div>
             </div>
           </div>
         </div>
       </nav>
     `;
     this.updateCartBadge();
+    this.bindLocationPicker();
+  },
+
+  bindLocationPicker() {
+    const saved = localStorage.getItem('ss_location') || '';
+    const label = document.getElementById('ss-location-label');
+    if (label) label.textContent = saved || 'Select location';
+    this.renderLocationList('');
+    const input = document.getElementById('ss-location-search');
+    const list = document.getElementById('ss-location-list');
+    if (list) {
+      list.addEventListener('click', (event) => {
+        const btn = event.target.closest('button[data-location]');
+        if (btn) {
+          this.setDeliveryLocation(btn.getAttribute('data-location'));
+        }
+      });
+    }
+    if (!input) return;
+    input.addEventListener('input', () => this.renderLocationList(input.value));
+    input.addEventListener('keydown', (event) => {
+      event.stopPropagation();
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        const typed = input.value.trim();
+        if (typed) {
+          this.setDeliveryLocation(typed);
+        }
+      }
+    });
+  },
+
+  renderLocationList(query) {
+    const list = document.getElementById('ss-location-list');
+    if (!list) return;
+    const rawQuery = (query || '').trim();
+    const q = rawQuery.toLowerCase();
+    const matches = this.POPULAR_LOCATIONS.filter((name) => name.toLowerCase().includes(q));
+    let html = matches
+      .map(
+        (name) => `
+          <button type="button" class="dropdown-item" data-location="${this.escapeHtml(name)}">
+            <i class="fas fa-map-marker-alt me-2 text-muted"></i>${this.escapeHtml(name)}
+          </button>`
+      )
+      .join('');
+    if (rawQuery && !matches.some((m) => m.toLowerCase() === q)) {
+      html += `
+        <button type="button" class="dropdown-item text-primary fw-semibold" data-location="${this.escapeHtml(rawQuery)}">
+          <i class="fas fa-check-circle me-2"></i>Deliver to "${this.escapeHtml(rawQuery)}"
+        </button>`;
+    }
+    list.innerHTML = html || `<div class="px-3 py-2 small text-muted">Type a city or pincode</div>`;
+  },
+
+  setDeliveryLocation(name) {
+    localStorage.setItem('ss_location', name);
+    const label = document.getElementById('ss-location-label');
+    if (label) label.textContent = name;
+    const input = document.getElementById('ss-location-search');
+    if (input) input.value = '';
+    this.renderLocationList('');
+    const toggleBtn = document.querySelector('.ss-location-btn');
+    if (toggleBtn && window.bootstrap && bootstrap.Dropdown) {
+      bootstrap.Dropdown.getOrCreateInstance(toggleBtn).hide();
+    }
+  },
+
+  useCurrentLocation() {
+    const label = document.getElementById('ss-location-label');
+    if (!navigator.geolocation) {
+      this.toast('Location is not available in this browser.', 'info');
+      return;
+    }
+    if (label) label.textContent = 'Locating…';
+    navigator.geolocation.getCurrentPosition(
+      async (position) => {
+        const { latitude, longitude } = position.coords;
+        let name = 'Current location';
+        try {
+          const res = await fetch(
+            `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}`,
+            { headers: { Accept: 'application/json' } }
+          );
+          if (res.ok) {
+            const data = await res.json();
+            const address = data.address || {};
+            name =
+              address.city ||
+              address.town ||
+              address.village ||
+              address.suburb ||
+              address.state ||
+              'Current location';
+          }
+        } catch {
+          name = 'Current location';
+        }
+        this.setDeliveryLocation(name);
+        this.toast(`Delivering to ${name}`, 'success');
+      },
+      () => {
+        if (label) label.textContent = localStorage.getItem('ss_location') || 'Select location';
+        this.toast('Allow location access to use your current location.', 'info');
+      },
+      { enableHighAccuracy: false, timeout: 8000 }
+    );
   },
 
   renderFooter() {

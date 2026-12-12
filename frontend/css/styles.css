@@ -51,12 +51,104 @@ a {
 }
 
 .ss-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  text-decoration: none;
+}
+
+.ss-logo-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #4f46e5 0%, #7c3aed 58%, #db2777 130%);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  box-shadow: 0 8px 18px rgba(79, 70, 229, 0.35);
+  position: relative;
+  flex-shrink: 0;
+}
+
+.ss-logo-mark::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  pointer-events: none;
+}
+
+.ss-logo-word {
   font-weight: 800;
-  font-size: 1.45rem;
-  letter-spacing: -0.03em;
-  background: linear-gradient(135deg, var(--ss-primary), var(--ss-accent));
+  font-size: 1.35rem;
+  letter-spacing: -0.045em;
+  color: #0f172a;
+  line-height: 1;
+}
+
+.ss-logo-word span {
+  background: linear-gradient(135deg, #4f46e5, #7c3aed 70%, #db2777);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+.ss-location-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid var(--ss-border);
+  background: #f8fafc;
+  border-radius: 999px;
+  padding: 0.32rem 0.7rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #334155;
+  max-width: 168px;
+  line-height: 1.2;
+}
+
+.ss-location-btn:hover,
+.ss-location-btn:focus {
+  background: var(--ss-primary-light);
+  border-color: #c7d2fe;
+  color: var(--ss-primary-dark);
+}
+
+.ss-location-btn .fa-location-dot {
+  color: var(--ss-primary);
+}
+
+.ss-location-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 92px;
+}
+
+.ss-location-caret {
+  font-size: 0.62rem;
+  opacity: 0.7;
+}
+
+.ss-location-menu {
+  width: min(280px, 86vw);
+  padding: 0.65rem 0 0.4rem;
+  border: 1px solid var(--ss-border);
+  border-radius: 14px;
+  box-shadow: var(--ss-shadow-md);
+}
+
+.ss-location-search {
+  border-radius: 10px;
+}
+
+.ss-location-current {
+  color: var(--ss-primary);
+  font-weight: 600;
 }
 
 .ss-nav-link {
@@ -112,10 +204,36 @@ a {
   pointer-events: none;
 }
 
+.ss-hero .row {
+  position: relative;
+  z-index: 1;
+}
+
 .ss-hero h1 {
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1.15;
+}
+
+.ss-hero-search {
+  max-width: 560px;
+}
+
+.ss-hero-search .form-control {
+  border: 0;
+  border-radius: 999px 0 0 999px;
+  padding-left: 1.15rem;
+}
+
+.ss-hero-search .form-control:focus {
+  box-shadow: none;
+}
+
+.ss-hero-search .btn {
+  border-radius: 0 999px 999px 0;
+  font-weight: 700;
+  color: var(--ss-primary);
+  padding-inline: 1.35rem;
 }
 
 /* Cards */
