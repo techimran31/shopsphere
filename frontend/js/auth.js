@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (regForm) {
     const roleSelect = document.getElementById('reg-role');
     const urlRole = new URLSearchParams(window.location.search).get('role');
-    if (roleSelect && (urlRole === 'seller' || urlRole === 'customer')) {
+    if (roleSelect && (urlRole === 'seller' || urlRole === 'customer' || urlRole === 'admin')) {
       roleSelect.value = urlRole;
     }
     regForm.addEventListener('submit', async (e) => {
@@ -54,7 +54,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         ShopSphere.setSession(res.access_token, res.user);
         ShopSphere.toast('Account created! Welcome to ShopSphere.', 'success');
         setTimeout(() => {
-          window.location.href = res.user.role === 'seller' ? '/seller/index.html' : '/index.html';
+          if (res.user.role === 'admin') window.location.href = '/admin/index.html';
+          else if (res.user.role === 'seller') window.location.href = '/seller/index.html';
+          else window.location.href = '/index.html';
         }, 600);
       } catch (err) {
         ShopSphere.toast(err.message, 'error');

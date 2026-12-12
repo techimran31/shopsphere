@@ -53,12 +53,13 @@ class AuthService:
         if existing:
             raise ConflictException("An account with this email already exists.")
 
-        role_name = data.role if data.role in ("customer", "seller") else "customer"
-        role_desc = (
-            "Registered seller who can list and manage products"
-            if role_name == "seller"
-            else "Registered shopper account"
-        )
+        role_name = data.role if data.role in ("customer", "seller", "admin") else "customer"
+        role_descriptions = {
+            "admin": "Platform administrator with full management access",
+            "seller": "Registered seller who can list and manage products",
+            "customer": "Registered shopper account",
+        }
+        role_desc = role_descriptions[role_name]
         assigned_role = await self.user_repo.get_or_create_role(role_name, role_desc)
         user = User(
             role_id=assigned_role.id,
