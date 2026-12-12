@@ -84,6 +84,9 @@ async function loadProductDetails(id) {
             <button class="btn btn-ss-primary px-4 py-2" ${p.in_stock ? '' : 'disabled'} onclick="addDetailToCart(${p.id})">
               <i class="fas fa-shopping-bag me-2"></i>Add to Cart
             </button>
+            <button class="btn btn-dark px-4 py-2" ${p.in_stock ? '' : 'disabled'} onclick="buyDetailNow(${p.id})">
+              <i class="fas fa-bolt me-2"></i>Buy Now
+            </button>
             <button class="btn btn-ss-outline px-4 py-2" onclick="ShopSphere.quickAddToWishlist(${p.id})">
               <i class="far fa-heart me-2"></i>Wishlist
             </button>
@@ -99,6 +102,11 @@ async function loadProductDetails(id) {
 function addDetailToCart(productId) {
   const qty = Math.max(1, Number(document.getElementById('detail-qty').value || 1));
   ShopSphere.quickAddToCart(productId, qty);
+}
+
+function buyDetailNow(productId) {
+  const qty = Math.max(1, Number(document.getElementById('detail-qty').value || 1));
+  ShopSphere.buyNow(productId, qty);
 }
 
 async function loadReviews(productId) {

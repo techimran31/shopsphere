@@ -131,6 +131,25 @@ const ShopSphere = {
     }
   },
 
+  async buyNow(productId, qty = 1) {
+    if (!this.getToken()) {
+      this.toast('Please sign in to buy items.', 'info');
+      setTimeout(() => (window.location.href = '/login.html'), 700);
+      return;
+    }
+    try {
+      const cart = await this.request('/cart/items', {
+        method: 'POST',
+        body: JSON.stringify({ product_id: productId, quantity: qty }),
+      });
+      const badge = document.getElementById('nav-cart-count');
+      if (badge) badge.textContent = String(cart.item_count || 0);
+      window.location.href = '/checkout.html';
+    } catch (err) {
+      this.toast(err.message, 'error');
+    }
+  },
+
   async quickAddToWishlist(productId) {
     if (!this.getToken()) {
       this.toast('Please sign in to save items to your wishlist.', 'info');
@@ -177,9 +196,14 @@ const ShopSphere = {
               </div>
               ${
                 p.in_stock
-                  ? `<button class="btn btn-ss-primary w-100 btn-sm" onclick="ShopSphere.quickAddToCart(${p.id})">
-                       <i class="fas fa-shopping-bag me-1"></i> Add to Cart
-                     </button>`
+                  ? `<div class="d-flex gap-2">
+                       <button class="btn btn-ss-primary flex-fill btn-sm" onclick="ShopSphere.quickAddToCart(${p.id})">
+                         <i class="fas fa-shopping-bag me-1"></i> Add to Cart
+                       </button>
+                       <button class="btn btn-ss-outline flex-fill btn-sm" onclick="ShopSphere.buyNow(${p.id})">
+                         <i class="fas fa-bolt me-1"></i> Buy Now
+                       </button>
+                     </div>`
                   : `<button class="btn btn-secondary w-100 btn-sm" disabled>Out of Stock</button>`
               }
             </div>
