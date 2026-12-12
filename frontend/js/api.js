@@ -114,7 +114,6 @@ const ShopSphere = {
     el.innerHTML = `<i class="fas ${icon}"></i><span>${this.escapeHtml(message)}</span>`;
 
     container.appendChild(el);
-
     setTimeout(() => el.remove(), 3500);
   },
 
@@ -150,11 +149,9 @@ const ShopSphere = {
   async quickAddToCart(productId, qty = 1) {
     if (!this.getToken()) {
       this.toast('Please sign in to add items to your cart.', 'info');
-
       setTimeout(() => {
         window.location.href = '/login.html';
       }, 700);
-
       return;
     }
 
@@ -182,11 +179,9 @@ const ShopSphere = {
   async buyNow(productId, qty = 1) {
     if (!this.getToken()) {
       this.toast('Please sign in to buy items.', 'info');
-
       setTimeout(() => {
         window.location.href = '/login.html';
       }, 700);
-
       return;
     }
 
@@ -214,11 +209,9 @@ const ShopSphere = {
   async quickAddToWishlist(productId) {
     if (!this.getToken()) {
       this.toast('Please sign in to save items to your wishlist.', 'info');
-
       setTimeout(() => {
         window.location.href = '/login.html';
       }, 700);
-
       return;
     }
 
@@ -271,6 +264,7 @@ const ShopSphere = {
           </div>
 
           <div class="p-3 d-flex flex-column flex-grow-1">
+
             <div class="small text-muted mb-1">
               ${this.escapeHtml(p.brand)} &middot;
               ${this.escapeHtml(p.category_name || '')}
@@ -285,10 +279,13 @@ const ShopSphere = {
 
             <div class="small mb-2">
               ${this.renderStars(p.average_rating)}
-              <span class="text-muted ms-1">(${p.review_count || 0})</span>
+              <span class="text-muted ms-1">
+                (${p.review_count || 0})
+              </span>
             </div>
 
             <div class="mt-auto">
+
               <div class="d-flex align-items-baseline gap-2 mb-2">
                 <span class="fw-bold fs-5 text-primary">
                   ${this.formatPrice(p.discounted_price)}
@@ -307,6 +304,7 @@ const ShopSphere = {
                 p.in_stock
                   ? `
                     <div class="d-flex gap-2">
+
                       <button
                         class="btn btn-ss-primary flex-fill btn-sm"
                         onclick="ShopSphere.quickAddToCart(${p.id})"
@@ -322,6 +320,7 @@ const ShopSphere = {
                         <i class="fas fa-bolt me-1"></i>
                         Buy Now
                       </button>
+
                     </div>
                   `
                   : `
@@ -330,6 +329,7 @@ const ShopSphere = {
                     </button>
                   `
               }
+
             </div>
           </div>
         </div>
@@ -352,18 +352,30 @@ const ShopSphere = {
     'Lucknow',
   ],
 
-  // NAVBAR - Account dropdown removed; Sign In button added
+  // NAVBAR WITH SIGN IN AND PROFILE DROPDOWN
   renderNavbar(activePage = '') {
     const header = document.getElementById('ss-navbar-mount');
 
     if (!header) return;
 
     const user = this.getUser();
+    const isSignedIn = Boolean(this.getToken() && user);
     const isAdmin = user && user.role === 'admin';
     const isSeller = user && user.role === 'seller';
 
+    const profileName = isSignedIn
+      ? (
+          user.full_name ||
+          user.name ||
+          user.username ||
+          (user.email ? user.email.split('@')[0] : '') ||
+          'My Account'
+        )
+      : '';
+
     header.innerHTML = `
       <nav class="navbar navbar-expand-lg ss-navbar sticky-top">
+
         <div class="container">
 
           <!-- LOGO AND LOCATION -->
@@ -380,10 +392,8 @@ const ShopSphere = {
             </a>
 
             <!-- LOCATION SELECTOR -->
-            <div
-              class="dropdown ss-location"
-              data-bs-auto-close="outside"
-            >
+            <div class="dropdown ss-location" data-bs-auto-close="outside">
+
               <button
                 class="ss-location-btn"
                 type="button"
@@ -501,7 +511,7 @@ const ShopSphere = {
 
             </ul>
 
-            <!-- RIGHT SIDE: CART AND SIGN IN -->
+            <!-- RIGHT SIDE -->
             <div class="d-flex align-items-center gap-3">
 
               <!-- CART -->
@@ -518,14 +528,81 @@ const ShopSphere = {
                 </span>
               </a>
 
-              <!-- SIGN IN BUTTON -->
-              <a
-                href="/login.html"
-                class="btn btn-ss-primary rounded-pill px-4 btn-sm fw-semibold"
-              >
-                <i class="fas fa-user me-2"></i>
-                Sign In
-              </a>
+              ${
+                isSignedIn
+                  ? `
+                    <!-- PROFILE DROPDOWN -->
+                    <div class="dropdown">
+
+                      <button
+                        class="btn btn-ss-primary rounded-pill px-3 btn-sm fw-semibold dropdown-toggle"
+                        type="button"
+                        data-bs-toggle="dropdown"
+                        aria-expanded="false"
+                      >
+                        <i class="fas fa-user-circle me-2"></i>
+                        ${this.escapeHtml(profileName)}
+                      </button>
+
+                      <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+
+                        <li>
+                          <a class="dropdown-item" href="/orders.html">
+                            <i class="fas fa-box me-2 text-muted"></i>
+                            My Orders
+                          </a>
+                        </li>
+
+                        <li>
+                          <a class="dropdown-item" href="/tracking.html">
+                            <i class="fas fa-truck me-2 text-muted"></i>
+                            Track Order
+                          </a>
+                        </li>
+
+                        <li>
+                          <a class="dropdown-item" href="/wishlist.html">
+                            <i class="fas fa-heart me-2 text-muted"></i>
+                            Wishlist
+                          </a>
+                        </li>
+
+                        <li>
+                          <a class="dropdown-item" href="/help.html">
+                            <i class="fas fa-circle-question me-2 text-muted"></i>
+                            Help
+                          </a>
+                        </li>
+
+                        <li>
+                          <hr class="dropdown-divider">
+                        </li>
+
+                        <li>
+                          <button
+                            class="dropdown-item text-danger"
+                            type="button"
+                            onclick="ShopSphere.logout()"
+                          >
+                            <i class="fas fa-right-from-bracket me-2"></i>
+                            Sign Out
+                          </button>
+                        </li>
+
+                      </ul>
+                    </div>
+                  `
+                  : `
+                    <!-- SIGN IN BUTTON -->
+                    <a
+                      href="/login.html"
+                      class="btn btn-ss-primary rounded-pill px-4 btn-sm fw-semibold"
+                    >
+                      <i class="fas fa-user me-2"></i>
+                      Sign In
+                    </a>
+                  `
+              }
 
             </div>
           </div>
@@ -540,7 +617,6 @@ const ShopSphere = {
   // LOCATION PICKER
   bindLocationPicker() {
     const saved = localStorage.getItem('ss_location') || '';
-
     const label = document.getElementById('ss-location-label');
 
     if (label) {
@@ -585,6 +661,7 @@ const ShopSphere = {
     });
   },
 
+  // DISPLAY LOCATION SEARCH RESULTS
   renderLocationList(query) {
     const list = document.getElementById('ss-location-list');
 
@@ -635,6 +712,7 @@ const ShopSphere = {
       </div>`;
   },
 
+  // SAVE DELIVERY LOCATION
   setDeliveryLocation(name) {
     localStorage.setItem('ss_location', name);
 
@@ -654,11 +732,16 @@ const ShopSphere = {
 
     const toggleBtn = document.querySelector('.ss-location-btn');
 
-    if (toggleBtn && window.bootstrap && bootstrap.Dropdown) {
+    if (
+      toggleBtn &&
+      window.bootstrap &&
+      bootstrap.Dropdown
+    ) {
       bootstrap.Dropdown.getOrCreateInstance(toggleBtn).hide();
     }
   },
 
+  // USE CURRENT LOCATION
   useCurrentLocation() {
     const label = document.getElementById('ss-location-label');
 
@@ -677,7 +760,6 @@ const ShopSphere = {
     navigator.geolocation.getCurrentPosition(
       async (position) => {
         const { latitude, longitude } = position.coords;
-
         let name = 'Current location';
 
         try {
@@ -707,7 +789,6 @@ const ShopSphere = {
         }
 
         this.setDeliveryLocation(name);
-
         this.toast(`Delivering to ${name}`, 'success');
       },
 
@@ -842,7 +923,6 @@ const ShopSphere = {
     }
 
     this.clearSession();
-
     window.location.href = '/login.html';
   },
 };
