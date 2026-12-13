@@ -1,7 +1,5 @@
 
-/**
- * ShopSphere Shared API Client, Auth State, Navbar/Footer Renderer & UI Helpers
- */
+
 const API_BASE = '/api';
 
 const ShopSphere = {
@@ -545,6 +543,13 @@ const ShopSphere = {
                       </button>
 
                       <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+
+                        <li>
+                          <a class="dropdown-item" href="/profile.html">
+                            <i class="fas fa-id-card me-2 text-muted"></i>
+                            My Profile
+                          </a>
+                        </li>
 
                         <li>
                           <a class="dropdown-item" href="/orders.html">

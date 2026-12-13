@@ -14,10 +14,8 @@ from app.utils.security import hash_password
 
 logger = logging.getLogger("shopsphere.seed")
 
-
 async def seed_database(db: AsyncSession) -> None:
     """Populate initial roles, users, categories, products, coupons, and sample orders if empty."""
-    # 1. Roles
     roles_data = [
         ("admin", "Platform administrator with full management access"),
         ("seller", "Registered seller who can list and manage products"),
@@ -33,7 +31,6 @@ async def seed_database(db: AsyncSession) -> None:
             await db.flush()
         role_map[name] = role
 
-    # 2. Demo Admin & Customer Users
     admin_res = await db.execute(select(User).where(User.email == "admin@shopsphere.com"))
     admin_user = admin_res.scalar_one_or_none()
     if not admin_user:
@@ -91,7 +88,6 @@ async def seed_database(db: AsyncSession) -> None:
         db.add(seller_user)
         await db.flush()
 
-    # 3. Categories
     cat_count = (await db.execute(select(func.count(Category.id)))).scalar_one()
     categories_seed = [
         ("Electronics", "electronics", "Smart devices, audio gear, wearables, and modern tech essentials.", "/assets/images/cat-electronics.svg"),
@@ -111,28 +107,32 @@ async def seed_database(db: AsyncSession) -> None:
             await db.flush()
         cat_map[slug] = cat
 
-    # 4. Products (only seed if empty)
     prod_count = (await db.execute(select(func.count(Product.id)))).scalar_one()
     if prod_count == 0:
         products_seed = [
-            ("electronics", "AeroPulse ANC Wireless Headphones", "aero-pulse-anc-headphones", "SS-EL-001", "Studio-grade active noise cancelling over-ear headphones with 40-hour battery life and USB-C fast charging.", "SoundCore", "7999.00", "15.00", 42, True, True, 84, "/assets/images/prod-headphones.svg"),
-            ("electronics", "ChronoFit Pro Smartwatch", "chronofit-pro-smartwatch", "SS-EL-002", "AMOLED fitness smartwatch with SpO2 tracking, GPS, 100+ workout modes, and 10-day battery.", "ChronoTech", "5499.00", "10.00", 35, True, True, 67, "/assets/images/prod-watch.svg"),
-            ("electronics", "KeyCraft Mechanical Keyboard 75%", "keycraft-mechanical-keyboard", "SS-EL-003", "Hot-swappable wireless mechanical keyboard with tactile switches and aluminum frame.", "KeyCraft", "4299.00", "12.00", 28, False, True, 52, "/assets/images/prod-keyboard.svg"),
+            ("electronics", "AeroPulse ANC Wireless Headphones", "aero-pulse-anc-headphones", "SS-EL-001", "Studio-grade active noise cancelling over-ear headphones with 40-hour battery life and USB-C fast charging.", "SoundCore", "7999.00", "15.00", 42, True, True, 84, "/assets/images/prod-headphones.jpg"),
+            ("electronics", "ChronoFit Pro Smartwatch", "chronofit-pro-smartwatch", "SS-EL-002", "AMOLED fitness smartwatch with SpO2 tracking, GPS, 100+ workout modes, and 10-day battery.", "ChronoTech", "5499.00", "10.00", 35, True, True, 67, "/assets/images/prod-watch.jpg"),
+            ("electronics", "KeyCraft Mechanical Keyboard 75%", "keycraft-mechanical-keyboard", "SS-EL-003", "Hot-swappable wireless mechanical keyboard with tactile switches and aluminum frame.", "KeyCraft", "4299.00", "12.00", 28, False, True, 52, "/assets/images/prod-keyboard.jpg"),
             ("fashion", "Nordic Minimalist Trench Coat", "nordic-minimalist-trench", "SS-FA-001", "Water-resistant tailored cotton-blend trench coat designed for all-weather city layering.", "Verve Studio", "4599.00", "20.00", 18, True, False, 41, "/assets/images/prod-coat.svg"),
-            ("fashion", "CloudStride Knit Sneakers", "cloudstride-knit-sneakers", "SS-FA-002", "Ultra-lightweight breathable knit running and lifestyle sneakers with responsive foam sole.", "StrideLab", "3299.00", "15.00", 50, True, True, 95, "/assets/images/prod-sneakers.svg"),
-            ("home-living", "Lumina Ambient Desk Lamp", "lumina-ambient-desk-lamp", "SS-HL-001", "Dimmable minimalist LED desk lamp with wireless Qi charging pad and warm-to-cool color tuning.", "LuminaHome", "2499.00", "10.00", 30, True, False, 38, "/assets/images/prod-lamp.svg"),
+            ("fashion", "CloudStride Knit Sneakers", "cloudstride-knit-sneakers", "SS-FA-002", "Ultra-lightweight breathable knit running and lifestyle sneakers with responsive foam sole.", "StrideLab", "3299.00", "15.00", 50, True, True, 95, "/assets/images/prod-sneakers.jpg"),
+            ("home-living", "Lumina Ambient Desk Lamp", "lumina-ambient-desk-lamp", "SS-HL-001", "Dimmable minimalist LED desk lamp with wireless Qi charging pad and warm-to-cool color tuning.", "LuminaHome", "2499.00", "10.00", 30, True, False, 38, "/assets/images/prod-lamp.jpg"),
             ("home-living", "Ceramic Pour-Over Coffee Set", "ceramic-pour-over-coffee-set", "SS-HL-002", "Handcrafted matte stoneware dripper and carafe for clean, café-quality morning brews.", "ArtisanBrew", "1899.00", "5.00", 22, False, True, 44, "/assets/images/prod-coffee.svg"),
             ("beauty", "Botanical Glow Vitamin C Serum", "botanical-glow-vitc-serum", "SS-BE-001", "15% stabilized Vitamin C + hyaluronic acid serum for brighter, hydrated skin.", "PureFlora", "1299.00", "15.00", 65, True, True, 110, "/assets/images/prod-serum.svg"),
             ("beauty", "Velvet Matte Lip & Cheek Tint Set", "velvet-matte-tint-set", "SS-BE-002", "Trio of buildable, nourishing botanical tints for effortless everyday color.", "PureFlora", "999.00", "0.00", 8, False, False, 29, "/assets/images/prod-tint.svg"),
             ("sports", "AeroGrip Pro Yoga Mat 6mm", "aerogrip-pro-yoga-mat", "SS-SP-001", "Non-slip eco-friendly TPE alignment yoga mat with carrying strap.", "ZenMotion", "1599.00", "10.00", 40, False, True, 63, "/assets/images/prod-yogamat.svg"),
             ("sports", "HydroPeak Insulated Flask 1L", "hydropeak-insulated-flask", "SS-SP-002", "Double-wall vacuum stainless steel bottle keeping drinks cold 24h or hot 12h.", "HydroPeak", "1199.00", "0.00", 75, False, False, 78, "/assets/images/prod-flask.svg"),
             ("accessories", "UrbanVault Commuter Backpack 22L", "urbanvault-commuter-backpack", "SS-AC-001", "Waterproof tech backpack with 16-inch padded laptop sleeve, hidden anti-theft pocket, and USB port.", "UrbanVault", "2999.00", "18.00", 6, True, True, 88, "/assets/images/prod-backpack.svg"),
+            ("electronics", "PulsePods Pro Wireless Earbuds", "pulsepods-pro-earbuds", "SS-EL-004", "Active noise cancelling true wireless earbuds with 30-hour USB-C charging case and spatial audio.", "SoundCore", "3999.00", "12.00", 45, True, True, 64, "/assets/images/prod-earbuds.svg"),
+            ("accessories", "AeroLift Aluminum Laptop Stand", "aerolift-aluminum-stand", "SS-AC-002", "Ergonomic CNC-machined brushed aluminum laptop riser for 13 to 17 inch laptops.", "DeskCraft", "1799.00", "10.00", 32, False, True, 51, "/assets/images/prod-laptopstand.svg"),
+            ("accessories", "CraftHide Minimalist Leather Wallet", "crafthide-leather-wallet", "SS-AC-003", "RFID-blocking slim full-grain espresso leather bifold wallet with quick-access card slot.", "CraftHide", "1499.00", "15.00", 25, False, False, 39, "/assets/images/prod-wallet.svg"),
+            ("home-living", "ZenMist Smart Aroma Diffuser", "zenmist-smart-diffuser", "SS-HL-003", "Ultrasonic matte ceramic essential oil diffuser with warm ambient glow and auto shut-off timer.", "LuminaHome", "2199.00", "10.00", 19, True, False, 47, "/assets/images/prod-diffuser.svg"),
         ]
 
         created_products = []
         for cat_slug, name, slug, sku, desc, brand, price, disc, stock, feat, trend, sales, img in products_seed:
             p = Product(
                 category_id=cat_map[cat_slug].id,
+                seller_id=seller_user.id,
                 name=name,
                 slug=slug,
                 sku=sku,
@@ -162,7 +162,6 @@ async def seed_database(db: AsyncSession) -> None:
             )
             created_products.append(p)
 
-        # 5. Coupons
         coupons_seed = [
             ("WELCOME10", "10% off on orders above Rs. 500", "percentage", "10.00", "500.00", "500.00", 1000),
             ("SPHERE20", "20% off on orders above Rs. 2000 (max Rs. 1000)", "percentage", "20.00", "2000.00", "1000.00", 500),
@@ -184,7 +183,6 @@ async def seed_database(db: AsyncSession) -> None:
                     )
                 )
 
-        # 6. Sample historical orders for Analytics Dashboard
         now = datetime.now(timezone.utc).replace(tzinfo=None)
         sample_orders = [
             ("ORD-20261201-DEMO01", "Delivered", "paid", "online_sandbox", now - timedelta(days=5), created_products[0], 1),

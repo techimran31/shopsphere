@@ -1,6 +1,4 @@
-/**
- * Authentication, Forgot Password, Profile & Address Book JS
- */
+
 document.addEventListener('DOMContentLoaded', async () => {
   ShopSphere.renderNavbar();
   ShopSphere.renderFooter();
@@ -34,7 +32,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (regForm) {
     const roleSelect = document.getElementById('reg-role');
     const urlRole = new URLSearchParams(window.location.search).get('role');
-    if (roleSelect && (urlRole === 'seller' || urlRole === 'customer' || urlRole === 'admin')) {
+    if (roleSelect && (urlRole === 'seller' || urlRole === 'customer')) {
       roleSelect.value = urlRole;
     }
     regForm.addEventListener('submit', async (e) => {

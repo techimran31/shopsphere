@@ -39,7 +39,6 @@ from app.services.notification_service import (
 
 CANCELLABLE_STATUSES = {"Pending", "Confirmed", "Processing"}
 
-
 def to_order_response(order: Order) -> OrderResponse:
     payment_summary = None
     if order.payment:
@@ -96,7 +95,6 @@ def to_order_response(order: Order) -> OrderResponse:
         payment=payment_summary,
     )
 
-
 class OrderService:
     """Transactional order processing service."""
 
@@ -112,7 +110,6 @@ class OrderService:
         data: OrderCreateRequest,
         background_tasks: Optional[BackgroundTasks] = None,
     ) -> OrderResponse:
-        # Idempotency check to prevent duplicate submissions
         if data.idempotency_key:
             existing = await self.order_repo.get_by_idempotency_key(data.idempotency_key)
             if existing:
@@ -124,7 +121,6 @@ class OrderService:
         if not cart.items:
             raise ValidationException("Your shopping cart is empty.")
 
-        # Validate stock and calculate authoritative subtotal from DB prices
         subtotal = Decimal("0.00")
         order_items_to_create: List[OrderItem] = []
 
@@ -145,7 +141,6 @@ class OrderService:
             line_total = (unit_price * cart_item.quantity).quantize(Decimal("0.01"))
             subtotal += line_total
 
-            # Deduct inventory & increment sales count atomically inside transaction
             inventory.stock_quantity -= cart_item.quantity
             product.sales_count += cart_item.quantity
 
@@ -193,7 +188,6 @@ class OrderService:
             oi.order_id = order.id
             self.db.add(oi)
 
-        # Create initial Payment record
         provider = "cod" if data.payment_method == "cod" else "razorpay_sandbox"
         payment = Payment(
             order_id=order.id,
@@ -205,7 +199,6 @@ class OrderService:
         )
         self.db.add(payment)
 
-        # Initial status history
         self.db.add(
             OrderStatusHistory(
                 order_id=order.id,
@@ -216,7 +209,6 @@ class OrderService:
             )
         )
 
-        # Clear cart inside the same transaction
         await self.cart_repo.clear_cart(cart.id)
         await self.db.commit()
 
@@ -265,7 +257,6 @@ class OrderService:
                 f"Order in status '{order.status}' cannot be cancelled."
             )
 
-        # Restore inventory atomically
         for item in order.items:
             inv_res = await self.db.execute(
                 select(Inventory).where(Inventory.product_id == item.product_id)
@@ -348,7 +339,6 @@ class OrderService:
             raise ForbiddenException("Access denied.")
         return order
 
-    # --- Coupons ---
     async def list_coupons(self, active_only: bool = True) -> List[CouponResponse]:
         coupons = await self.order_repo.list_coupons(active_only=active_only)
         return [CouponResponse.model_validate(c) for c in coupons]

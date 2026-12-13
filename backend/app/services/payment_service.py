@@ -27,7 +27,6 @@ from app.schemas.payment import (
 
 settings = get_settings()
 
-
 class BasePaymentGateway(ABC):
     """Abstract payment gateway interface."""
 
@@ -38,7 +37,6 @@ class BasePaymentGateway(ABC):
     @abstractmethod
     def verify_signature(self, gateway_order_id: str, txn_ref: str, signature: str) -> bool:
         ...
-
 
 class RazorpaySandboxGateway(BasePaymentGateway):
     """Simulates Razorpay test-mode order creation and HMAC signature verification."""
@@ -62,9 +60,7 @@ class RazorpaySandboxGateway(BasePaymentGateway):
             f"{gateway_order_id}|{txn_ref}".encode("utf-8"),
             hashlib.sha256,
         ).hexdigest()
-        # Accept either real HMAC or sandbox test signature prefix for frontend simulation
         return hmac.compare_digest(expected, signature) or signature.startswith("sandbox_sig_")
-
 
 class StripeSandboxGateway(BasePaymentGateway):
     """Simulates Stripe test-mode PaymentIntent creation and verification."""
@@ -85,7 +81,6 @@ class StripeSandboxGateway(BasePaymentGateway):
     def verify_signature(self, gateway_order_id: str, txn_ref: str, signature: str) -> bool:
         return bool(gateway_order_id and txn_ref)
 
-
 class CODPaymentGateway(BasePaymentGateway):
     """Cash on Delivery processor."""
 
@@ -104,7 +99,6 @@ class CODPaymentGateway(BasePaymentGateway):
     def verify_signature(self, gateway_order_id: str, txn_ref: str, signature: str) -> bool:
         return True
 
-
 class PaymentGatewayFactory:
     """Factory returning the appropriate payment gateway implementation."""
 
@@ -120,7 +114,6 @@ class PaymentGatewayFactory:
         if not gateway_cls:
             raise ValidationException(f"Unsupported payment provider '{provider}'.")
         return gateway_cls()
-
 
 class PaymentService:
     """Handles payment initiation, verification, and failure/cancellation recording."""

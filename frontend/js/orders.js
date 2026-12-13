@@ -1,6 +1,4 @@
-/**
- * Customer Order History, Cancellation & Invoice Download JS
- */
+
 document.addEventListener('DOMContentLoaded', async () => {
   ShopSphere.renderNavbar('orders');
   ShopSphere.renderFooter();

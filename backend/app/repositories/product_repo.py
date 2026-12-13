@@ -10,7 +10,6 @@ from sqlalchemy.orm import selectinload
 from app.models.product import Category, Inventory, Product, Review
 from app.repositories.base import BaseRepository
 
-
 class CategoryRepository(BaseRepository[Category]):
     def __init__(self, db: AsyncSession) -> None:
         super().__init__(Category, db)
@@ -34,7 +33,6 @@ class CategoryRepository(BaseRepository[Category]):
             stmt = stmt.where(Category.is_active.is_(True))
         result = await self.db.execute(stmt)
         return list(result.all())
-
 
 class ProductRepository(BaseRepository[Product]):
     def __init__(self, db: AsyncSession) -> None:
@@ -122,11 +120,9 @@ class ProductRepository(BaseRepository[Product]):
         if in_stock_only:
             stmt = stmt.where(Inventory.stock_quantity > 0)
 
-        # Total count before pagination
         count_stmt = select(func.count()).select_from(stmt.subquery())
         total = int((await self.db.execute(count_stmt)).scalar_one() or 0)
 
-        # Sorting
         sort_map = {
             "price_asc": asc(effective_price),
             "price_desc": desc(effective_price),

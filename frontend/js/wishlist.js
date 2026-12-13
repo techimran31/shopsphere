@@ -1,6 +1,4 @@
-/**
- * Wishlist JS
- */
+
 document.addEventListener('DOMContentLoaded', async () => {
   ShopSphere.renderNavbar('wishlist');
   ShopSphere.renderFooter();

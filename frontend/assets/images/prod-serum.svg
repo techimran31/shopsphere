@@ -1,7 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#db2777"/><stop offset="100%" stop-color="#1e1b4b"/></linearGradient></defs>
-  <rect width="240" height="200" rx="24" fill="url(#g)" opacity="0.10"/>
-  <circle cx="120" cy="88" r="48" fill="url(#g)" opacity="0.9"/>
-  <text x="120" y="95" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="800" fill="#ffffff">VIT-C</text>
-  <text x="120" y="165" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="600" fill="#db2777">Serum</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fdf2f8"/><stop offset="100%" stop-color="#f1f5f9"/></linearGradient>
+    <linearGradient id="liq" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#d97706"/></linearGradient>
+  </defs>
+  <rect width="320" height="260" rx="18" fill="url(#bg)"/>
+  <ellipse cx="160" cy="228" rx="52" ry="10" fill="#cbd5e1" opacity="0.65"/>
+  <path d="M146 38 C146 26 174 26 174 38 L174 68 L146 68 Z" fill="#1e293b"/>
+  <rect x="138" y="68" width="44" height="16" rx="3" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="118" y="94" width="84" height="126" rx="14" fill="url(#liq)" stroke="#b45309" stroke-width="2"/>
+  <path d="M118 94 Q160 80 202 94" fill="#fbbf24" opacity="0.8"/>
+  <rect x="128" y="118" width="64" height="76" rx="6" fill="#ffffff" opacity="0.92"/>
+  <circle cx="160" cy="144" r="14" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+  <path d="M160 134 C166 142 166 150 160 154 C154 150 154 142 160 134 Z" fill="#f59e0b"/>
+  <rect x="140" y="168" width="40" height="4" rx="2" fill="#334155"/>
+  <rect x="146" y="178" width="28" height="3" rx="1.5" fill="#94a3b8"/>
 </svg>

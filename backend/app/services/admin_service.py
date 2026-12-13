@@ -24,7 +24,6 @@ from app.schemas.admin import (
     InventoryUpdateRequest,
 )
 
-
 class AdminService:
     """Aggregates analytics and manages admin operations."""
 
@@ -33,7 +32,6 @@ class AdminService:
 
     @monitor_execution_time("admin.dashboard")
     async def get_dashboard(self) -> AdminDashboardResponse:
-        # Aggregate KPIs
         rev_stmt = select(func.coalesce(func.sum(Order.total_amount), 0)).where(Order.status != "Cancelled")
         total_orders_stmt = select(func.count(Order.id))
         pending_orders_stmt = select(func.count(Order.id)).where(Order.status == "Pending")
@@ -47,7 +45,6 @@ class AdminService:
             .where(Role.name == "customer")
         )
 
-        # Execute sequentially on the single async session (SQLAlchemy AsyncSession is not concurrent-safe per session)
         total_revenue = Decimal(str((await self.db.execute(rev_stmt)).scalar_one() or 0)).quantize(Decimal("0.01"))
         total_orders = int((await self.db.execute(total_orders_stmt)).scalar_one() or 0)
         pending_orders = int((await self.db.execute(pending_orders_stmt)).scalar_one() or 0)
@@ -55,7 +52,6 @@ class AdminService:
         low_stock_products = int((await self.db.execute(low_stock_stmt)).scalar_one() or 0)
         total_customers = int((await self.db.execute(customers_stmt)).scalar_one() or 0)
 
-        # Fetch orders for monthly & weekly chart aggregation (DB-agnostic Python aggregation works on both MySQL & SQLite)
         orders_res = await self.db.execute(
             select(Order).where(Order.status != "Cancelled").order_by(Order.created_at.asc())
         )
@@ -72,7 +68,6 @@ class AdminService:
             for k, v in list(monthly_map.items())[-6:]
         ]
 
-        # Weekly orders (last 7 days)
         today = datetime.now(timezone.utc).replace(tzinfo=None).date()
         weekly_map: Dict[str, Dict[str, float]] = {}
         for i in range(6, -1, -1):
@@ -88,7 +83,6 @@ class AdminService:
             for k, v in weekly_map.items()
         ]
 
-        # Best-selling products
         best_res = await self.db.execute(
             select(Product.name, Product.sales_count, Product.price)
             .order_by(Product.sales_count.desc())
@@ -99,7 +93,6 @@ class AdminService:
             for name, sales, _ in best_res.all()
         ]
 
-        # Category-wise sales
         cat_res = await self.db.execute(
             select(Category.name, func.coalesce(func.sum(OrderItem.line_total), 0), func.coalesce(func.sum(OrderItem.quantity), 0))
             .join(Product, Product.category_id == Category.id)

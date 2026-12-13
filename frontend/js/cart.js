@@ -1,6 +1,4 @@
-/**
- * Database-backed Shopping Cart JS
- */
+
 let activeCoupon = localStorage.getItem('ss_coupon') || '';
 
 document.addEventListener('DOMContentLoaded', async () => {

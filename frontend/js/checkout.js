@@ -1,6 +1,4 @@
-/**
- * Checkout & Sandbox Payment Gateway Modal JS
- */
+
 let currentPaymentSession = null;
 let paymentModalInstance = null;
 let idempotencyKey = `chk_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
@@ -32,15 +30,15 @@ async function loadSavedAddresses() {
     if (!addrs.length) return;
     picker.innerHTML = `<div class="small fw-semibold mb-2 text-muted">Quick-fill from saved addresses:</div>` +
       addrs.map((a, idx) => `
-        <button type="button" class="btn btn-sm btn-outline-secondary me-2 mb-2" onclick='fillAddress(${JSON.stringify(a)})'>
+        <button type="button" class="btn btn-sm btn-outline-secondary me-2 mb-2" onclick='fillAddress(${JSON.stringify(a).replace(/'/g, "&#39;")})'>
           ${ShopSphere.escapeHtml(a.label)}: ${ShopSphere.escapeHtml(a.city)}
         </button>
       `).join('');
-    // Auto-fill default address
+
     const def = addrs.find((a) => a.is_default) || addrs[0];
     fillAddress(def);
   } catch {
-    // ignore
+
   }
 }
 
@@ -124,7 +122,6 @@ async function handlePlaceOrder(e) {
       return;
     }
 
-    // Create sandbox payment session & open modal
     const paymentSession = await ShopSphere.request('/payments/create', {
       method: 'POST',
       body: JSON.stringify({ order_id: order.id, provider: 'razorpay_sandbox' }),

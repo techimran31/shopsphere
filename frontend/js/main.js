@@ -1,6 +1,4 @@
-/**
- * Homepage logic: Categories, Featured, Trending, Coupons, Newsletter
- */
+
 document.addEventListener('DOMContentLoaded', async () => {
   ShopSphere.renderNavbar();
   ShopSphere.renderFooter();

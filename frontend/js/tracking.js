@@ -1,6 +1,4 @@
-/**
- * Order Tracking Timeline JS
- */
+
 const PIPELINE_STEPS = [
   'Pending',
   'Confirmed',

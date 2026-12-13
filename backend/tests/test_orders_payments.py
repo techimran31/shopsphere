@@ -5,12 +5,10 @@ from httpx import AsyncClient
 
 from tests.conftest import get_auth_headers
 
-
 @pytest.mark.asyncio
 async def test_order_creation_idempotency_and_cancellation(client: AsyncClient):
     headers = await get_auth_headers(client, "customer@shopsphere.com", "Customer@123")
 
-    # Check initial stock of product 1
     prod_before = (await client.get("/api/products/1")).json()
     initial_stock = prod_before["stock_quantity"]
 
@@ -31,23 +29,19 @@ async def test_order_creation_idempotency_and_cancellation(client: AsyncClient):
     assert order["status"] == "Confirmed"
     assert float(order["discount_amount"]) > 0
 
-    # Duplicate submission with same idempotency_key returns existing order without double-charging
     dup = await client.post("/api/orders", json=order_payload, headers=headers)
     assert dup.status_code == 201
     assert dup.json()["id"] == order["id"]
 
-    # Stock was deducted by 2
     prod_after = (await client.get("/api/products/1")).json()
     assert prod_after["stock_quantity"] == initial_stock - 2
 
-    # Cancel order restores stock
     cancelled = await client.put(f"/api/orders/{order['id']}/cancel", headers=headers)
     assert cancelled.status_code == 200
     assert cancelled.json()["status"] == "Cancelled"
 
     prod_restored = (await client.get("/api/products/1")).json()
     assert prod_restored["stock_quantity"] == initial_stock
-
 
 @pytest.mark.asyncio
 async def test_sandbox_payment_success_and_failure(client: AsyncClient):
@@ -77,7 +71,6 @@ async def test_sandbox_payment_success_and_failure(client: AsyncClient):
         )
     ).json()
 
-    # Simulate failed payment first
     failed = (
         await client.post(
             "/api/payments/verify",
@@ -92,7 +85,6 @@ async def test_sandbox_payment_success_and_failure(client: AsyncClient):
     ).json()
     assert failed["payment_status"] == "failed"
 
-    # Retry and succeed
     paid = (
         await client.post(
             "/api/payments/verify",

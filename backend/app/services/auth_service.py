@@ -27,7 +27,6 @@ from app.schemas.auth import (
 )
 from app.utils.security import create_access_token, hash_password, verify_password
 
-
 def to_user_response(user: User) -> UserResponse:
     return UserResponse(
         id=user.id,
@@ -38,7 +37,6 @@ def to_user_response(user: User) -> UserResponse:
         is_active=user.is_active,
         created_at=user.created_at,
     )
-
 
 class AuthService:
     """Handles user registration, login, profile updates, and password flows."""
@@ -53,9 +51,8 @@ class AuthService:
         if existing:
             raise ConflictException("An account with this email already exists.")
 
-        role_name = data.role if data.role in ("customer", "seller", "admin") else "customer"
+        role_name = data.role if data.role in ("customer", "seller") else "customer"
         role_descriptions = {
-            "admin": "Platform administrator with full management access",
             "seller": "Registered seller who can list and manage products",
             "customer": "Registered shopper account",
         }
@@ -110,7 +107,6 @@ class AuthService:
 
     async def request_password_reset(self, email: str) -> Dict[str, str]:
         user = await self.user_repo.get_by_email(email)
-        # Always return generic message; include reset_token in dev/sandbox mode for testing
         if not user:
             return {"message": "If an account exists for this email, a reset link has been generated."}
 

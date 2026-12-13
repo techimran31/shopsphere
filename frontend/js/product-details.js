@@ -1,6 +1,4 @@
-/**
- * Product Details & Customer Reviews JS
- */
+
 let activeProductId = null;
 
 document.addEventListener('DOMContentLoaded', async () => {

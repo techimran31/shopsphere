@@ -9,7 +9,6 @@ import pytest_asyncio
 from httpx import ASGITransport, AsyncClient
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
-# Ensure backend/ is on sys.path
 BACKEND_DIR = Path(__file__).resolve().parent.parent
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
@@ -18,7 +17,6 @@ from app.database import Base, get_db
 from app.main import app
 from app.middleware.decorators import rate_limiter
 from app.utils.seed import seed_database
-
 
 @pytest_asyncio.fixture(scope="function")
 async def db_session() -> AsyncGenerator[AsyncSession, None]:
@@ -34,7 +32,6 @@ async def db_session() -> AsyncGenerator[AsyncSession, None]:
 
     await engine.dispose()
 
-
 @pytest_asyncio.fixture(scope="function")
 async def client(db_session: AsyncSession) -> AsyncGenerator[AsyncClient, None]:
     """Provide an HTTPX AsyncClient wired to the FastAPI app with overridden DB."""
@@ -48,7 +45,6 @@ async def client(db_session: AsyncSession) -> AsyncGenerator[AsyncClient, None]:
     async with AsyncClient(transport=transport, base_url="http://testserver") as ac:
         yield ac
     app.dependency_overrides.clear()
-
 
 async def get_auth_headers(client: AsyncClient, email: str, password: str) -> dict:
     resp = await client.post("/api/auth/login", json={"email": email, "password": password})

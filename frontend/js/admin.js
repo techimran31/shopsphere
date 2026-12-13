@@ -1,6 +1,4 @@
-/**
- * ShopSphere Admin Dashboard, Chart.js Analytics & Full CRUD Management
- */
+
 const charts = {};
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -102,7 +100,7 @@ async function loadAdminProducts() {
       <td>${ShopSphere.formatPrice(p.discounted_price)}</td>
       <td>${p.stock_quantity}</td>
       <td>
-        <button class="btn btn-sm btn-outline-primary me-1" onclick='editProduct(${JSON.stringify(p)})'><i class="fas fa-edit"></i></button>
+        <button class="btn btn-sm btn-outline-primary me-1" onclick='editProduct(${JSON.stringify(p).replace(/'/g, "&#39;")})'><i class="fas fa-edit"></i></button>
         <button class="btn btn-sm btn-outline-danger" onclick="deleteProduct(${p.id})"><i class="fas fa-trash"></i></button>
       </td>
     </tr>`

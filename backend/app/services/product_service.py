@@ -33,11 +33,9 @@ from app.schemas.product import (
 settings = get_settings()
 ALLOWED_IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".svg"}
 
-
 def slugify(text: str) -> str:
     slug = re.sub(r"[^a-zA-Z0-9]+", "-", text.strip().lower()).strip("-")
     return slug or f"item-{uuid.uuid4().hex[:6]}"
-
 
 def to_product_response(product: Product) -> ProductResponse:
     stock = product.inventory.stock_quantity if product.inventory else 0
@@ -68,7 +66,6 @@ def to_product_response(product: Product) -> ProductResponse:
         created_at=product.created_at,
     )
 
-
 class ProductService:
     """Business logic for products, categories, image uploads, and reviews."""
 
@@ -77,7 +74,6 @@ class ProductService:
         self.product_repo = ProductRepository(db)
         self.category_repo = CategoryRepository(db)
 
-    # --- Categories ---
     async def list_categories(self, include_inactive: bool = False) -> List[CategoryResponse]:
         rows = await self.category_repo.list_with_counts(include_inactive=include_inactive)
         return [
@@ -149,7 +145,6 @@ class ProductService:
         await self.db.commit()
         return {"message": "Category deleted."}
 
-    # --- Products ---
     async def list_products(
         self,
         *,
@@ -305,7 +300,6 @@ class ProductService:
         dest.write_bytes(content)
         return f"/uploads/{filename}"
 
-    # --- Reviews ---
     async def list_reviews(self, product_id: int) -> List[ReviewResponse]:
         product = await self.product_repo.get_by_id(product_id)
         if not product:

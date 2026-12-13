@@ -1,6 +1,4 @@
-/**
- * Shop page: search, category/price/stock filters, sorting, and pagination
- */
+
 let currentPage = 1;
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -53,7 +51,7 @@ async function loadFilterCategories() {
       sel.appendChild(opt);
     });
   } catch {
-    // ignore
+
   }
 }
 

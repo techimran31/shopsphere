@@ -5,7 +5,6 @@ from httpx import AsyncClient
 
 from tests.conftest import get_auth_headers
 
-
 @pytest.mark.asyncio
 async def test_list_search_filter_products(client: AsyncClient):
     res = await client.get("/api/products?page=1&page_size=5")
@@ -14,19 +13,16 @@ async def test_list_search_filter_products(client: AsyncClient):
     assert body["total"] >= 12
     assert len(body["items"]) == 5
 
-    # Search
     search_res = await client.get("/api/products?search=Headphones")
     assert search_res.status_code == 200
     assert any("Headphones" in p["name"] for p in search_res.json()["items"])
 
-    # Category filter + price sort
     cat_res = await client.get("/api/products?category_slug=electronics&sort_by=price_asc")
     assert cat_res.status_code == 200
     items = cat_res.json()["items"]
     assert len(items) >= 2
     prices = [float(i["discounted_price"]) for i in items]
     assert prices == sorted(prices)
-
 
 @pytest.mark.asyncio
 async def test_product_crud_permissions(client: AsyncClient):
@@ -44,11 +40,9 @@ async def test_product_crud_permissions(client: AsyncClient):
         "stock_quantity": 25,
     }
 
-    # Customer cannot create product
     forbidden = await client.post("/api/products", json=payload, headers=cust_headers)
     assert forbidden.status_code == 403
 
-    # Admin can create, update, and delete
     created = await client.post("/api/products", json=payload, headers=admin_headers)
     assert created.status_code == 201
     prod_id = created.json()["id"]

@@ -1,6 +1,4 @@
-/**
- * ShopSphere Seller Portal — Product Listing, Inventory & Sales Tracking
- */
+
 document.addEventListener('DOMContentLoaded', async () => {
   const user = ShopSphere.getUser();
   if (!ShopSphere.getToken() || !user || (user.role !== 'seller' && user.role !== 'admin')) {

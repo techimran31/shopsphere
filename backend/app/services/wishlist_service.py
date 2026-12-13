@@ -10,7 +10,6 @@ from app.schemas.cart import CartItemAddRequest
 from app.schemas.wishlist import WishlistItemResponse, WishlistResponse
 from app.services.cart_service import CartService
 
-
 class WishlistService:
     """Handles wishlist operations and moving items to cart."""
 
@@ -60,7 +59,6 @@ class WishlistService:
         wishlist = await self.wishlist_repo.get_or_create_for_user(user_id)
         item = await self.wishlist_repo.get_item(wishlist.id, item_id)
         if not item:
-            # Also allow removing by product_id for convenience
             item = await self.wishlist_repo.get_item_by_product(wishlist.id, item_id)
         if not item:
             raise NotFoundException("Wishlist item", item_id)

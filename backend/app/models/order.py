@@ -19,14 +19,13 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
 
-
 class Coupon(Base):
     __tablename__ = "coupons"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     code: Mapped[str] = mapped_column(String(40), unique=True, nullable=False, index=True)
     description: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
-    discount_type: Mapped[str] = mapped_column(String(20), default="percentage", nullable=False)  # percentage | fixed
+    discount_type: Mapped[str] = mapped_column(String(20), default="percentage", nullable=False)
     discount_value: Mapped[Decimal] = mapped_column(Numeric(10, 2), nullable=False)
     min_order_amount: Mapped[Decimal] = mapped_column(Numeric(10, 2), default=Decimal("0.00"), nullable=False)
     max_discount_amount: Mapped[Optional[Decimal]] = mapped_column(Numeric(10, 2), nullable=True)
@@ -36,7 +35,6 @@ class Coupon(Base):
     valid_until: Mapped[Optional[datetime]] = mapped_column(DateTime, nullable=True)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now(), nullable=False)
-
 
 class Order(Base):
     __tablename__ = "orders"
@@ -55,7 +53,6 @@ class Order(Base):
         Integer, ForeignKey("coupons.id", ondelete="SET NULL"), nullable=True
     )
 
-    # Snapshot shipping address at time of order
     shipping_name: Mapped[str] = mapped_column(String(120), nullable=False)
     shipping_phone: Mapped[str] = mapped_column(String(25), nullable=False)
     shipping_address: Mapped[str] = mapped_column(Text, nullable=False)
@@ -65,8 +62,8 @@ class Order(Base):
     shipping_fee: Mapped[Decimal] = mapped_column(Numeric(10, 2), default=Decimal("0.00"), nullable=False)
     total_amount: Mapped[Decimal] = mapped_column(Numeric(10, 2), nullable=False)
 
-    payment_method: Mapped[str] = mapped_column(String(30), nullable=False)  # cod | online_sandbox
-    payment_status: Mapped[str] = mapped_column(String(30), default="pending", nullable=False)  # pending | paid | failed | refunded
+    payment_method: Mapped[str] = mapped_column(String(30), nullable=False)
+    payment_status: Mapped[str] = mapped_column(String(30), default="pending", nullable=False)
     status: Mapped[str] = mapped_column(String(30), default="Pending", nullable=False, index=True)
     notes: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
 
@@ -91,7 +88,6 @@ class Order(Base):
         lazy="selectin",
     )
 
-
 class OrderItem(Base):
     __tablename__ = "order_items"
 
@@ -110,7 +106,6 @@ class OrderItem(Base):
     order: Mapped["Order"] = relationship("Order", back_populates="items")
     product: Mapped["Product"] = relationship("Product", lazy="selectin")
 
-
 class Payment(Base):
     __tablename__ = "payments"
 
@@ -118,18 +113,17 @@ class Payment(Base):
     order_id: Mapped[int] = mapped_column(
         Integer, ForeignKey("orders.id", ondelete="CASCADE"), unique=True, nullable=False, index=True
     )
-    provider: Mapped[str] = mapped_column(String(50), nullable=False)  # cod | razorpay_sandbox
+    provider: Mapped[str] = mapped_column(String(50), nullable=False)
     gateway_order_id: Mapped[Optional[str]] = mapped_column(String(100), nullable=True, index=True)
     transaction_reference: Mapped[Optional[str]] = mapped_column(String(120), unique=True, nullable=True, index=True)
     amount: Mapped[Decimal] = mapped_column(Numeric(10, 2), nullable=False)
     currency: Mapped[str] = mapped_column(String(10), default="INR", nullable=False)
-    status: Mapped[str] = mapped_column(String(30), default="pending", nullable=False)  # pending | success | failed | cancelled | refunded
+    status: Mapped[str] = mapped_column(String(30), default="pending", nullable=False)
     failure_reason: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
     paid_at: Mapped[Optional[datetime]] = mapped_column(DateTime, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now(), nullable=False)
 
     order: Mapped["Order"] = relationship("Order", back_populates="payment")
-
 
 class OrderStatusHistory(Base):
     __tablename__ = "order_status_history"

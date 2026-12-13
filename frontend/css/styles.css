@@ -1,4 +1,4 @@
-/* ShopSphere Premium E-Commerce Design System */
+
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
 :root {
@@ -42,7 +42,6 @@ a {
   text-decoration: none;
 }
 
-/* Navbar */
 .ss-navbar {
   background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(10px);
@@ -182,7 +181,6 @@ a {
   padding: 0 5px;
 }
 
-/* Hero Section */
 .ss-hero {
   background: linear-gradient(135deg, #1e1b4b 0%, #312e81 45%, #4f46e5 100%);
   color: #fff;
@@ -236,7 +234,6 @@ a {
   padding-inline: 1.35rem;
 }
 
-/* Cards */
 .ss-card {
   background: var(--ss-surface);
   border: 1px solid var(--ss-border);
@@ -326,7 +323,6 @@ a {
   margin-bottom: 0.75rem;
 }
 
-/* Buttons */
 .btn-ss-primary {
   background: linear-gradient(135deg, var(--ss-primary), var(--ss-accent));
   color: #fff;
@@ -356,7 +352,6 @@ a {
   color: #fff;
 }
 
-/* Order Tracking Timeline */
 .tracking-steps {
   display: flex;
   justify-content: space-between;
@@ -396,7 +391,6 @@ a {
   color: #fff;
 }
 
-/* Footer */
 .ss-footer {
   background: #0f172a;
   color: #cbd5e1;
@@ -413,7 +407,6 @@ a {
   color: #fff;
 }
 
-/* Toast container */
 #ss-toast-container {
   position: fixed;
   bottom: 24px;
@@ -447,7 +440,6 @@ a {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* Admin Sidebar */
 .admin-nav-pills .nav-link {
   color: #475569;
   font-weight: 600;

@@ -1,9 +1,9 @@
--- ShopSphere Seed Data (Idempotent)
 USE shopsphere;
 
 INSERT IGNORE INTO roles (id, name, description) VALUES
 (1, 'admin', 'Platform administrator with full management access'),
-(2, 'customer', 'Registered shopper account');
+(2, 'customer', 'Registered shopper account'),
+(3, 'seller', 'Registered seller who can list and manage products');
 
 INSERT IGNORE INTO categories (id, name, slug, description, image_url, is_active) VALUES
 (1, 'Electronics', 'electronics', 'Smart devices, audio gear, wearables, and modern tech essentials.', '/assets/images/cat-electronics.svg', TRUE),
